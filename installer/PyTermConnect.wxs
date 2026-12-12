@@ -22,10 +22,14 @@
 
     <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
     <Property Id="ARPNOREPAIR" Value="1" />
+    <Icon
+      Id="PyTermConnectIcon"
+      SourceFile="$(var.SourceDir)\_internal\pytermconnect\assets\logo.ico" />
 
     <Feature Id="MainFeature" Title="PyTermConnect" Level="1" AllowAdvertise="no">
       <ComponentGroupRef Id="PyTermConnectFiles" />
       <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
     </Feature>
 
     <Directory Id="TARGETDIR" Name="SourceDir">
@@ -36,6 +40,8 @@
       <Directory Id="ProgramMenuFolder">
         <Directory Id="ApplicationProgramsFolder" Name="PyTermConnect" />
       </Directory>
+
+      <Directory Id="DesktopFolder" />
     </Directory>
 
     <DirectoryRef Id="ApplicationProgramsFolder">
@@ -45,7 +51,9 @@
           Name="PyTermConnect"
           Description="Ouvrir PyTermConnect"
           Target="[INSTALLFOLDER]PyTermConnect.exe"
-          WorkingDirectory="INSTALLFOLDER" />
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="PyTermConnectIcon"
+          IconIndex="0" />
         <RemoveFolder
           Id="RemoveApplicationProgramsFolder"
           Directory="ApplicationProgramsFolder"
@@ -54,6 +62,26 @@
           Root="HKCU"
           Key="Software\PyTermConnect"
           Name="installed"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="*" Win64="yes">
+        <Shortcut
+          Id="ApplicationDesktopShortcut"
+          Name="PyTermConnect"
+          Description="Ouvrir PyTermConnect"
+          Target="[INSTALLFOLDER]PyTermConnect.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="PyTermConnectIcon"
+          IconIndex="0" />
+        <RegistryValue
+          Root="HKCU"
+          Key="Software\PyTermConnect"
+          Name="desktop_shortcut"
           Type="integer"
           Value="1"
           KeyPath="yes" />

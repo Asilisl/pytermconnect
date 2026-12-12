@@ -6,8 +6,10 @@ AsyncSSH et Qt partagent la boucle qasync.
 """
 import asyncio
 import sys
+from pathlib import Path
 
 import qasync
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QDialog, QMessageBox
 
 from . import __version__
@@ -26,6 +28,9 @@ def main() -> int:
     app.setApplicationName("PyTermConnect")
     app.setOrganizationName("PyTermConnect")
     app.setApplicationVersion(__version__)
+    app.setWindowIcon(
+        QIcon(str(Path(__file__).resolve().parent / "assets" / "logo.ico"))
+    )
 
     vault = SessionVault(default_vault_path())
     vault_dialog = MasterPasswordDialog(create=not vault.contains_vault)
