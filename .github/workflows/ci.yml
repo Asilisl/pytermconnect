@@ -41,4 +41,5 @@ jobs:
           path: |
             dist/PyTermConnect/
             dist/PyTermConnect-*.msi
+            dist/PyTermConnect-*.msi.sha256
           if-no-files-found: error

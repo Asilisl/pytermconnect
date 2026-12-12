@@ -76,7 +76,14 @@ class SessionDock(QDockWidget):
         for session in sessions:
             config = session.config
             endpoint = f"{config.username}@{config.host}" if config.username else config.host
-            protocol = "RDP" if config.kind is SessionKind.RDP else "SSH"
+            protocol = {
+                SessionKind.SSH: "SSH",
+                SessionKind.FTP: "FTP",
+                SessionKind.FTPS: "FTPS",
+                SessionKind.TFTP: "TFTP",
+                SessionKind.RDP: "RDP",
+                SessionKind.LOCAL_SHELL: "LOCAL",
+            }.get(config.kind, "?")
             item = QListWidgetItem(
                 f"[{protocol}] {config.name}  —  {endpoint}:{config.effective_port}"
             )

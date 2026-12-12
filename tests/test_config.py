@@ -12,6 +12,18 @@ from pytermconnect.core.config import (
 
 def test_default_ports():
     assert SessionConfig(name="srv").effective_port == 22
+    assert SessionConfig(
+        name="ftp",
+        kind=SessionKind.FTP,
+    ).effective_port == 21
+    assert SessionConfig(
+        name="ftps",
+        kind=SessionKind.FTPS,
+    ).effective_port == 21
+    assert SessionConfig(
+        name="tftp",
+        kind=SessionKind.TFTP,
+    ).effective_port == 69
     assert SessionConfig(name="pc", kind=SessionKind.RDP).effective_port == 3389
     assert SessionConfig(name="srv", port=2222).effective_port == 2222
 
@@ -26,6 +38,7 @@ def test_roundtrip_serialization():
         key_path=r"C:\Users\me\.ssh\id_ed25519",
         tags=["prod", "web"],
         scrollback_lines=12000,
+        ftp_passive=False,
         tunnels=[
             TunnelConfig(
                 kind=TunnelKind.LOCAL,
@@ -41,6 +54,7 @@ def test_roundtrip_serialization():
     assert restored.tunnels[0].kind is TunnelKind.LOCAL
     assert restored.auth_method is AuthMethod.PUBLIC_KEY
     assert restored.scrollback_lines == 12000
+    assert not restored.ftp_passive
 
 
 def test_from_dict_with_minimal_data():

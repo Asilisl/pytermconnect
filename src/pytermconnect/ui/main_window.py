@@ -6,11 +6,16 @@ inséré via add_tab() ; l'onglet lui-même reste générique.
 from __future__ import annotations
 
 import asyncio
+import subprocess
+import tempfile
+import threading
+from pathlib import Path
 
-from PySide6.QtCore import QSettings, Qt, QTimer
+from PySide6.QtCore import QObject, QSettings, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QColor, QKeySequence
 from PySide6.QtWidgets import QDialog, QMainWindow, QMessageBox, QTabWidget, QWidget
 
+from .. import __version__
 from ..core.config import SessionConfig, SessionKind
 from ..core.connection.ssh_session import SSHCallbacks, SSHSession, State
 from ..core.credential_vault import (
@@ -20,6 +25,7 @@ from ..core.credential_vault import (
     default_vault_path,
 )
 from ..core.localshell.conpty import LocalShellProcess
+from ..core.updater import GitHubReleaseClient, ReleaseInfo, UpdateError
 from .dialogs import (
     MasterPasswordDialog,
     QuickConnectDialog,
@@ -28,9 +34,21 @@ from .dialogs import (
     ask_host_key,
     ask_password,
 )
+from .file_browser_widget import FileBrowserWidget
 from .rdp_session_widget import RdpSessionWidget
 from .session_dock import SessionDock
 from .terminal_widget import TerminalAppearance, TerminalWidget
+from .tftp_widget import TFTPWidget
+
+
+class _UpdateCheckBridge(QObject):
+    result = Signal(object, bool)
+    error = Signal(str, bool)
+
+
+class _UpdateDownloadBridge(QObject):
+    result = Signal(str, object)
+    error = Signal(str)
 
 
 class MainWindow(QMainWindow):
@@ -44,6 +62,8 @@ class MainWindow(QMainWindow):
         self._rdp_session_ids: dict[QWidget, str] = {}
         self._vault = vault or SessionVault(default_vault_path())
         self._settings = QSettings()
+        self._update_check_running = False
+        self._update_download_running = False
         self._appearance = self._load_appearance()
         try:
             normal_size = int(self._settings.value(
@@ -73,6 +93,130 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage("Prêt")
         self.new_local_terminal()
 
+    def check_for_updates(self, *, manual: bool = False) -> None:
+        if self._update_check_running:
+            return
+        self._update_check_running = True
+        bridge = _UpdateCheckBridge(self)
+        bridge.result.connect(self._on_update_check_result)
+        bridge.error.connect(self._on_update_check_error)
+        thread = threading.Thread(
+            target=self._check_for_updates,
+            args=(bridge, manual),
+            daemon=True,
+        )
+        thread.start()
+
+    def _check_for_updates(
+        self,
+        bridge: _UpdateCheckBridge,
+        manual: bool,
+    ) -> None:
+        try:
+            release = GitHubReleaseClient(
+                "Asilisl/pytermconnect",
+                __version__,
+            ).latest_release()
+        except UpdateError as exc:
+            bridge.error.emit(str(exc), manual)
+        else:
+            bridge.result.emit(release, manual)
+
+    def _on_update_check_result(
+        self,
+        release: ReleaseInfo | None,
+        manual: bool,
+    ) -> None:
+        self._update_check_running = False
+        if release is None:
+            message = "Vous utilisez la dernière version."
+            if manual:
+                QMessageBox.information(self, "Mises à jour", message)
+            else:
+                self.statusBar().showMessage(message)
+            return
+
+        answer = QMessageBox.question(
+            self,
+            "Mise à jour disponible",
+            f"PyTermConnect {release.version} est disponible.\n\n"
+            "Voulez-vous télécharger et installer cette version ?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes,
+        )
+        if answer == QMessageBox.StandardButton.Yes:
+            self._download_update(release)
+
+    def _on_update_check_error(self, message: str, manual: bool) -> None:
+        self._update_check_running = False
+        if manual:
+            QMessageBox.warning(self, "Mise à jour impossible", message)
+        else:
+            self.statusBar().showMessage("Vérification des mises à jour impossible")
+
+    def _download_update(self, release: ReleaseInfo) -> None:
+        if self._update_download_running:
+            return
+        self._update_download_running = True
+        bridge = _UpdateDownloadBridge(self)
+        bridge.result.connect(self._on_update_downloaded)
+        bridge.error.connect(self._on_update_download_error)
+        destination = Path(tempfile.gettempdir()) / (
+            f"PyTermConnect-{release.version}-win64.msi"
+        )
+        thread = threading.Thread(
+            target=self._download_update_worker,
+            args=(bridge, release, destination),
+            daemon=True,
+        )
+        thread.start()
+
+    def _download_update_worker(
+        self,
+        bridge: _UpdateDownloadBridge,
+        release: ReleaseInfo,
+        destination: Path,
+    ) -> None:
+        try:
+            GitHubReleaseClient(
+                "Asilisl/pytermconnect",
+                release.version,
+            ).download_msi(release, destination)
+        except UpdateError as exc:
+            bridge.error.emit(str(exc))
+        else:
+            bridge.result.emit(str(destination), release)
+
+    def _on_update_downloaded(self, path: str, release: ReleaseInfo) -> None:
+        self._update_download_running = False
+        answer = QMessageBox.question(
+            self,
+            "Mise à jour prête",
+            f"Le MSI {release.version} est téléchargé.\n\n"
+            "L'application va se fermer pour lancer l'installation.",
+            QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Ok,
+        )
+        if answer != QMessageBox.StandardButton.Ok:
+            return
+        try:
+            subprocess.Popen(
+                ["msiexec.exe", "/i", path, "/qb"],
+                creationflags=subprocess.DETACHED_PROCESS,
+            )
+        except OSError as exc:
+            QMessageBox.warning(
+                self,
+                "Installation impossible",
+                f"Impossible de lancer le MSI : {exc}",
+            )
+            return
+        self.close()
+
+    def _on_update_download_error(self, message: str) -> None:
+        self._update_download_running = False
+        QMessageBox.warning(self, "Téléchargement impossible", message)
+
     def add_tab(self, widget, title: str) -> int:
         """Point d'entrée unique pour tout contenu d'onglet."""
         return self.tabs.addTab(widget, title)
@@ -84,7 +228,7 @@ class MainWindow(QMainWindow):
         act_local.triggered.connect(self.new_local_terminal)
         session_menu.addAction(act_local)
 
-        act_ssh = QAction("Connexion SSH rapide...", self)
+        act_ssh = QAction("Connexion rapide...", self)
         act_ssh.setShortcut(QKeySequence("Ctrl+Shift+N"))
         act_ssh.triggered.connect(self.quick_connect)
         session_menu.addAction(act_ssh)
@@ -111,6 +255,11 @@ class MainWindow(QMainWindow):
         act_quit.setShortcut(QKeySequence("Ctrl+Q"))
         act_quit.triggered.connect(self.close)
         session_menu.addAction(act_quit)
+
+        help_menu = self.menuBar().addMenu("&Aide")
+        act_update = QAction("Vérifier les mises à jour…", self)
+        act_update.triggered.connect(lambda: self.check_for_updates(manual=True))
+        help_menu.addAction(act_update)
 
         view_menu = self.menuBar().addMenu("&Affichage")
         view_menu.addAction(self.session_dock.toggleViewAction())
@@ -272,11 +421,15 @@ class MainWindow(QMainWindow):
             self.open_rdp_tab(config, session_id)
         elif config.kind is SessionKind.SSH:
             self.open_ssh_tab(config, saved_session_id=session_id)
+        elif config.kind in {SessionKind.FTP, SessionKind.FTPS}:
+            self.open_file_browser_tab(config, saved_session_id=session_id)
+        elif config.kind is SessionKind.TFTP:
+            self.open_tftp_tab(config)
         else:
             QMessageBox.warning(
                 self,
                 "Type de session non pris en charge",
-                "Seules les sessions SSH et RDP peuvent être ouvertes depuis ce panneau.",
+                "Ce type de session ne peut pas être ouvert depuis ce panneau.",
             )
 
     def open_rdp_tab(self, config: SessionConfig, session_id: str) -> None:
@@ -349,6 +502,10 @@ class MainWindow(QMainWindow):
                 self._rdps[widget].config,
                 self._rdp_session_ids[widget],
             )
+        elif isinstance(widget, FileBrowserWidget):
+            self.open_file_browser_tab(widget.config)
+        elif isinstance(widget, TFTPWidget):
+            self.open_tftp_tab(widget.config)
 
     def search_current_terminal(self) -> None:
         widget = self.tabs.currentWidget()
@@ -364,7 +521,41 @@ class MainWindow(QMainWindow):
         if config is None:
             self.statusBar().showMessage("Hôte manquant.")
             return
-        self.open_ssh_tab(config)
+        if config.kind is SessionKind.SSH:
+            self.open_ssh_tab(config)
+        elif config.kind in {SessionKind.FTP, SessionKind.FTPS}:
+            self.open_file_browser_tab(config)
+        else:
+            self.open_tftp_tab(config)
+
+    def open_file_browser_tab(
+        self,
+        config: SessionConfig,
+        saved_session_id: str | None = None,
+    ) -> None:
+        config.validate()
+        password = None
+        if saved_session_id is not None:
+            try:
+                password = self._vault.get_session(saved_session_id).password
+            except (VaultError, KeyError):
+                password = None
+        if password is None:
+            password = ask_password(
+                self,
+                f"{config.username}@{config.host}",
+            )
+        if password is None:
+            return
+        widget = FileBrowserWidget(config, password)
+        index = self.add_tab(widget, f"📁 {config.name}")
+        self.tabs.setCurrentIndex(index)
+
+    def open_tftp_tab(self, config: SessionConfig) -> None:
+        config.validate()
+        widget = TFTPWidget(config)
+        index = self.add_tab(widget, f"📥 {config.name}")
+        self.tabs.setCurrentIndex(index)
 
     def open_ssh_tab(
         self, config: SessionConfig, saved_session_id: str | None = None,
@@ -429,6 +620,8 @@ class MainWindow(QMainWindow):
         self._rdp_session_ids.pop(widget, None)
         if rdp_session is not None:
             rdp_session.stop()
+        if isinstance(widget, (FileBrowserWidget, TFTPWidget)):
+            widget.stop()
         self.tabs.removeTab(index)
         widget.deleteLater()
 

@@ -132,4 +132,10 @@ if ($LASTEXITCODE -ne 0) {
     throw "light.exe a echoue."
 }
 
+$hash = Get-FileHash -LiteralPath $msiPath -Algorithm SHA256
+$checksumPath = "$msiPath.sha256"
+$checksumLine = "$($hash.Hash.ToLower())  $(Split-Path -Leaf $msiPath)"
+Set-Content -LiteralPath $checksumPath -Value $checksumLine -Encoding ascii
+
 Write-Host "MSI cree: $msiPath"
+Write-Host "Somme SHA-256 creee: $checksumPath"

@@ -11,6 +11,9 @@ from enum import Enum
 
 class SessionKind(str, Enum):
     SSH = "ssh"
+    FTP = "ftp"
+    FTPS = "ftps"
+    TFTP = "tftp"
     RDP = "rdp"
     LOCAL_SHELL = "local_shell"
 
@@ -29,6 +32,9 @@ class TunnelKind(str, Enum):
 
 DEFAULT_PORTS: dict[SessionKind, int] = {
     SessionKind.SSH: 22,
+    SessionKind.FTP: 21,
+    SessionKind.FTPS: 21,
+    SessionKind.TFTP: 69,
     SessionKind.RDP: 3389,
     SessionKind.LOCAL_SHELL: 0,
 }
@@ -71,6 +77,8 @@ class SessionConfig:
     rdp_width: int = 1280
     rdp_height: int = 800
     rdp_fullscreen: bool = False
+    # FTP/FTPS
+    ftp_passive: bool = True
 
     @property
     def effective_port(self) -> int:
@@ -109,6 +117,7 @@ class SessionConfig:
             "rdp_width": self.rdp_width,
             "rdp_height": self.rdp_height,
             "rdp_fullscreen": self.rdp_fullscreen,
+            "ftp_passive": self.ftp_passive,
         }
 
     @classmethod
@@ -128,4 +137,5 @@ class SessionConfig:
             rdp_width=data.get("rdp_width", 1280),
             rdp_height=data.get("rdp_height", 800),
             rdp_fullscreen=data.get("rdp_fullscreen", False),
+            ftp_passive=data.get("ftp_passive", True),
         )

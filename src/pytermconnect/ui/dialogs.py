@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..core.config import AuthMethod, SessionConfig, SessionKind
+from ..core.config import DEFAULT_PORTS, AuthMethod, SessionConfig, SessionKind
 from ..core.credential_vault import SavedSession
 from .terminal_widget import TerminalAppearance
 
@@ -204,12 +204,15 @@ class MasterPasswordDialog(QDialog):
 class SavedSessionDialog(QDialog):
     def __init__(self, saved: SavedSession | None = None, parent=None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Modifier la session" if saved else "Nouvelle session SSH")
+        self.setWindowTitle("Modifier la session" if saved else "Nouvelle session")
         config = saved.config if saved else None
         self._original_config = config
         self._session_kind = config.kind if config else SessionKind.SSH
         self.kind_combo = QComboBox()
         self.kind_combo.addItem("SSH", SessionKind.SSH)
+        self.kind_combo.addItem("FTP", SessionKind.FTP)
+        self.kind_combo.addItem("FTP sécurisé (FTPS)", SessionKind.FTPS)
+        self.kind_combo.addItem("TFTP", SessionKind.TFTP)
         self.kind_combo.addItem("Bureau à distance (RDP)", SessionKind.RDP)
         self.kind_combo.setCurrentIndex(self.kind_combo.findData(self._session_kind))
         self.name_edit = QLineEdit(config.name if config else "")
@@ -230,6 +233,8 @@ class SavedSessionDialog(QDialog):
         self.key_edit = QLineEdit(config.key_path if config else "")
         self.password_edit = QLineEdit(saved.password if saved and saved.password else "")
         self.password_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.ftp_passive = QCheckBox("Mode passif")
+        self.ftp_passive.setChecked(config.ftp_passive if config else True)
         self.password_row = QWidget()
         password_layout = QHBoxLayout(self.password_row)
         password_layout.setContentsMargins(0, 0, 0, 0)
@@ -256,12 +261,13 @@ class SavedSessionDialog(QDialog):
         self.rdp_height_label = QLabel("Hauteur distante")
 
         self.key_label = QLabel("Chemin de clé privée")
+        self.username_label = QLabel("Utilisateur")
         self.password_label = QLabel("Mot de passe SSH")
         form = QFormLayout()
         form.addRow("Nom", self.name_edit)
         form.addRow("Type", self.kind_combo)
         form.addRow("Hôte", self.host_edit)
-        form.addRow("Utilisateur", self.username_edit)
+        form.addRow(self.username_label, self.username_edit)
         form.addRow("Port", self.port_spin)
         form.addRow(self.auth_label, self.auth_combo)
         form.addRow(self.key_label, self.key_row)
@@ -269,6 +275,7 @@ class SavedSessionDialog(QDialog):
         form.addRow(self.rdp_width_label, self.rdp_width)
         form.addRow(self.rdp_height_label, self.rdp_height)
         form.addRow(self.rdp_fullscreen)
+        form.addRow(self.ftp_passive)
         form.addRow(self.error_label)
         self.auth_combo.currentIndexChanged.connect(self._update_auth_fields)
         self.kind_combo.currentIndexChanged.connect(self._update_protocol_fields)
@@ -291,7 +298,8 @@ class SavedSessionDialog(QDialog):
     def saved_session(self) -> tuple[SessionConfig, str | None] | None:
         kind = SessionKind(self.kind_combo.currentData())
         auth_method = (
-            AuthMethod.PASSWORD if kind is SessionKind.RDP
+            AuthMethod.PASSWORD
+            if kind in {SessionKind.RDP, SessionKind.FTP, SessionKind.FTPS, SessionKind.TFTP}
             else AuthMethod(self.auth_combo.currentData())
         )
         if self._original_config is None:
@@ -306,6 +314,7 @@ class SavedSessionDialog(QDialog):
                 rdp_width=self.rdp_width.value(),
                 rdp_height=self.rdp_height.value(),
                 rdp_fullscreen=self.rdp_fullscreen.isChecked(),
+                ftp_passive=self.ftp_passive.isChecked(),
             )
         else:
             config = SessionConfig.from_dict(self._original_config.to_dict())
@@ -319,6 +328,7 @@ class SavedSessionDialog(QDialog):
             config.rdp_width = self.rdp_width.value()
             config.rdp_height = self.rdp_height.value()
             config.rdp_fullscreen = self.rdp_fullscreen.isChecked()
+            config.ftp_passive = self.ftp_passive.isChecked()
         try:
             config.validate()
         except ValueError as exc:
@@ -341,9 +351,13 @@ class SavedSessionDialog(QDialog):
 
     def _update_auth_fields(self) -> None:
         auth_method = AuthMethod(self.auth_combo.currentData())
-        is_ssh = self.kind_combo.currentData() == SessionKind.SSH
+        kind = SessionKind(self.kind_combo.currentData())
+        is_ssh = kind is SessionKind.SSH
         show_key = is_ssh and auth_method is AuthMethod.PUBLIC_KEY
-        show_password = not is_ssh or auth_method is AuthMethod.PASSWORD
+        show_password = (
+            kind is not SessionKind.TFTP
+            and (not is_ssh or auth_method is AuthMethod.PASSWORD)
+        )
         self.key_row.setVisible(show_key)
         self.key_label.setVisible(show_key)
         self.password_row.setVisible(show_password)
@@ -353,20 +367,33 @@ class SavedSessionDialog(QDialog):
         kind = SessionKind(self.kind_combo.currentData())
         if kind is not self._session_kind:
             self.password_edit.clear()
-            previous_default_port = 3389 if self._session_kind is SessionKind.RDP else 22
+            previous_default_port = DEFAULT_PORTS[self._session_kind]
             if self.port_spin.value() == previous_default_port:
-                self.port_spin.setValue(3389 if kind is SessionKind.RDP else 22)
+                self.port_spin.setValue(DEFAULT_PORTS[kind])
             self._session_kind = kind
 
         is_rdp = kind is SessionKind.RDP
-        self.auth_label.setVisible(not is_rdp)
-        self.auth_combo.setVisible(not is_rdp)
+        is_ssh = kind is SessionKind.SSH
+        is_ftp = kind in {SessionKind.FTP, SessionKind.FTPS}
+        self.auth_label.setVisible(is_ssh)
+        self.auth_combo.setVisible(is_ssh)
+        self.username_label.setVisible(kind is not SessionKind.TFTP)
+        self.username_edit.setVisible(kind is not SessionKind.TFTP)
         self.rdp_width_label.setVisible(is_rdp)
         self.rdp_width.setVisible(is_rdp)
         self.rdp_height_label.setVisible(is_rdp)
         self.rdp_height.setVisible(is_rdp)
         self.rdp_fullscreen.setVisible(is_rdp)
-        self.password_label.setText("Mot de passe RDP" if is_rdp else "Mot de passe SSH")
+        self.ftp_passive.setVisible(is_ftp)
+        password_labels = {
+            SessionKind.RDP: "Mot de passe RDP",
+            SessionKind.FTP: "Mot de passe FTP",
+            SessionKind.FTPS: "Mot de passe FTPS",
+            SessionKind.SSH: "Mot de passe SSH",
+        }
+        self.password_label.setText(password_labels.get(kind, "Mot de passe"))
+        self.password_label.setVisible(kind is not SessionKind.TFTP)
+        self.password_edit.setVisible(kind is not SessionKind.TFTP)
         self._update_auth_fields()
 
 
@@ -375,12 +402,19 @@ class QuickConnectDialog(QDialog):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Connexion rapide SSH")
+        self.setWindowTitle("Connexion rapide")
+        self.kind_combo = QComboBox()
+        self.kind_combo.addItem("SSH", SessionKind.SSH)
+        self.kind_combo.addItem("FTP", SessionKind.FTP)
+        self.kind_combo.addItem("FTP sécurisé (FTPS)", SessionKind.FTPS)
+        self.kind_combo.addItem("TFTP", SessionKind.TFTP)
         form = QFormLayout()
         self.host_edit = QLineEdit()
         self.host_edit.setPlaceholderText("exemple.com ou utilisateur@exemple.com")
         self.user_edit = QLineEdit()
+        self.user_label = QLabel("Utilisateur")
         self.port_edit = QLineEdit("22")
+        self.auth_label = QLabel("Authentification")
         self.auth_combo = QComboBox()
         self.auth_combo.addItem("Mot de passe", AuthMethod.PASSWORD)
         self.auth_combo.addItem("Clé privée", AuthMethod.PUBLIC_KEY)
@@ -395,20 +429,24 @@ class QuickConnectDialog(QDialog):
         key_layout.addWidget(self.key_edit)
         key_layout.addWidget(browse_button)
         self.key_row = key_row
+        self.key_label = QLabel("Clé privée")
         self.scrollback_spin = QSpinBox()
         self.scrollback_spin.setRange(0, 100000)
         self.scrollback_spin.setValue(5000)
+        self.scrollback_label = QLabel("Lignes d’historique")
         self.error_label = QLabel()
         self.error_label.setStyleSheet("color: #c42b1c;")
 
         form.addRow("Hôte", self.host_edit)
-        form.addRow("Utilisateur", self.user_edit)
+        form.addRow("Type", self.kind_combo)
+        form.addRow(self.user_label, self.user_edit)
         form.addRow("Port", self.port_edit)
-        form.addRow("Authentification", self.auth_combo)
-        form.addRow("Clé privée", self.key_row)
-        form.addRow("Lignes d’historique", self.scrollback_spin)
+        form.addRow(self.auth_label, self.auth_combo)
+        form.addRow(self.key_label, self.key_row)
+        form.addRow(self.scrollback_label, self.scrollback_spin)
         form.addRow(self.error_label)
         self.auth_combo.currentIndexChanged.connect(self._update_auth_fields)
+        self.kind_combo.currentIndexChanged.connect(self._update_protocol_fields)
         self._update_auth_fields()
 
         connect_btn = QPushButton("Se connecter")
@@ -420,9 +458,25 @@ class QuickConnectDialog(QDialog):
         layout.addWidget(connect_btn)
 
     def _update_auth_fields(self) -> None:
+        is_ssh = self.kind_combo.currentData() == SessionKind.SSH
         self.key_row.setVisible(
-            AuthMethod(self.auth_combo.currentData()) is AuthMethod.PUBLIC_KEY
+            is_ssh
+            and AuthMethod(self.auth_combo.currentData()) is AuthMethod.PUBLIC_KEY
         )
+
+    def _update_protocol_fields(self) -> None:
+        kind = SessionKind(self.kind_combo.currentData())
+        is_ssh = kind is SessionKind.SSH
+        is_tftp = kind is SessionKind.TFTP
+        self.user_label.setVisible(not is_tftp)
+        self.auth_combo.setVisible(is_ssh)
+        self.auth_label.setVisible(is_ssh)
+        self.key_row.setVisible(is_ssh and self.auth_combo.currentData() == AuthMethod.PUBLIC_KEY)
+        self.key_label.setVisible(is_ssh and self.auth_combo.currentData() == AuthMethod.PUBLIC_KEY)
+        self.user_edit.setVisible(not is_tftp)
+        self.scrollback_label.setVisible(is_ssh)
+        self.scrollback_spin.setVisible(is_ssh)
+        self.port_edit.setText(str(DEFAULT_PORTS[kind]))
 
     def _browse_key(self) -> None:
         key_path, _ = QFileDialog.getOpenFileName(self, "Choisir une clé SSH")
@@ -449,12 +503,19 @@ class QuickConnectDialog(QDialog):
         # Format accepté : "hôte" ou "utilisateur@hôte"
         user, _, hostname = raw.rpartition("@") if "@" in raw else ("", "", raw)
         user = user or self.user_edit.text().strip()
+        kind = SessionKind(self.kind_combo.currentData())
+        auth_method = (
+            AuthMethod(self.auth_combo.currentData())
+            if kind is SessionKind.SSH
+            else AuthMethod.PASSWORD
+        )
         config = SessionConfig(
             name=hostname,
+            kind=kind,
             host=hostname,
             username=user,
             port=port,
-            auth_method=AuthMethod(self.auth_combo.currentData()),
+            auth_method=auth_method,
             key_path=self.key_edit.text().strip(),
             scrollback_lines=self.scrollback_spin.value(),
         )

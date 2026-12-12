@@ -27,6 +27,24 @@ def test_quick_connect_supports_private_key_authentication(qapp):
     assert config.port == 22
 
 
+def test_quick_connect_supports_ftp(qapp):
+    dialog = QuickConnectDialog()
+    dialog.kind_combo.setCurrentIndex(
+        dialog.kind_combo.findData(SessionKind.FTP)
+    )
+    dialog.host_edit.setText("server.example")
+    dialog.user_edit.setText("alice")
+
+    config = dialog.session_config()
+
+    assert config is not None
+    assert config.kind is SessionKind.FTP
+    assert config.host == "server.example"
+    assert config.username == "alice"
+    assert config.effective_port == 21
+    dialog.close()
+
+
 def test_terminal_appearance_dialog_returns_selected_settings(qapp):
     appearance = TerminalAppearance(
         font_family="Consolas",
@@ -42,6 +60,47 @@ def test_terminal_appearance_dialog_returns_selected_settings(qapp):
     assert selected.font_size == 18
     assert selected.foreground == "#abcdef"
     assert selected.background == "#123456"
+    dialog.close()
+
+
+def test_saved_ftp_session_uses_passive_mode(qapp):
+    dialog = SavedSessionDialog()
+    dialog.kind_combo.setCurrentIndex(
+        dialog.kind_combo.findData(SessionKind.FTP)
+    )
+    dialog.name_edit.setText("ftp")
+    dialog.host_edit.setText("server.example")
+    dialog.username_edit.setText("alice")
+    dialog.password_edit.setText("secret")
+    dialog.ftp_passive.setChecked(False)
+
+    saved = dialog.saved_session()
+
+    assert saved is not None
+    config, password = saved
+    assert config.kind is SessionKind.FTP
+    assert config.effective_port == 21
+    assert not config.ftp_passive
+    assert password == "secret"
+    dialog.close()
+
+
+def test_saved_tftp_session_has_no_authentication(qapp):
+    dialog = SavedSessionDialog()
+    dialog.kind_combo.setCurrentIndex(
+        dialog.kind_combo.findData(SessionKind.TFTP)
+    )
+    dialog.name_edit.setText("tftp")
+    dialog.host_edit.setText("server.example")
+
+    saved = dialog.saved_session()
+
+    assert saved is not None
+    config, password = saved
+    assert config.kind is SessionKind.TFTP
+    assert config.effective_port == 69
+    assert password is None
+    assert dialog.password_edit.isHidden()
     dialog.close()
 
 

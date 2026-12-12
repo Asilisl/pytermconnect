@@ -44,6 +44,7 @@ def main() -> int:
 
     window = MainWindow(vault)
     window.show()
+    window.check_for_updates()
 
     with loop:
         loop.run_forever()
