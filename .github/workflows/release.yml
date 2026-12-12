@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag GitHub à publier (exemple : v0.2.0)"
+        required: true
+        default: "v0.2.0"
 
 jobs:
   release:
@@ -21,10 +27,12 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
           $msi = Get-Item dist/PyTermConnect-*.msi
           $checksum = Get-Item dist/PyTermConnect-*.msi.sha256
-          gh release create "$env:GITHUB_REF_NAME" `
+          gh release create "$env:RELEASE_TAG" `
             $msi.FullName `
             $checksum.FullName `
+            --target main `
             --generate-notes

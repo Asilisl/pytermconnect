@@ -13,7 +13,14 @@ from pathlib import Path
 
 from PySide6.QtCore import QObject, QSettings, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QColor, QKeySequence
-from PySide6.QtWidgets import QDialog, QMainWindow, QMessageBox, QTabWidget, QWidget
+from PySide6.QtWidgets import (
+    QDialog,
+    QLabel,
+    QMainWindow,
+    QMessageBox,
+    QTabWidget,
+    QWidget,
+)
 
 from .. import __version__
 from ..core.config import SessionConfig, SessionKind
@@ -90,7 +97,11 @@ class MainWindow(QMainWindow):
         self._refresh_sessions()
 
         self._build_menus()
-        self.statusBar().showMessage("Prêt")
+        status_bar = self.statusBar()
+        status_bar.showMessage("Prêt")
+        version_label = QLabel(f"Version {__version__}")
+        version_label.setObjectName("applicationVersionLabel")
+        status_bar.addPermanentWidget(version_label)
         self.new_local_terminal()
 
     def check_for_updates(self, *, manual: bool = False) -> None:

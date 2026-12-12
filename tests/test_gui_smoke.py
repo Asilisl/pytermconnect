@@ -1,7 +1,9 @@
 """Test de fumée GUI — valide que la fenêtre se construit.
 Requiert QT_QPA_PLATFORM=offscreen en CI (headless)."""
 from PySide6.QtCore import QProcess
+from PySide6.QtWidgets import QLabel
 
+from pytermconnect import __version__
 from pytermconnect.core.config import SessionConfig, SessionKind
 from pytermconnect.core.credential_vault import SessionVault
 from pytermconnect.ui import rdp_session_widget
@@ -17,6 +19,12 @@ from pytermconnect.ui.terminal_widget import (
 def test_main_window_opens(qapp):
     win = MainWindow()
     assert win.tabs.count() == 1          # un onglet au démarrage
+    version_label = win.statusBar().findChild(
+        QLabel,
+        "applicationVersionLabel",
+    )
+    assert version_label is not None
+    assert version_label.text() == f"Version {__version__}"
 
     win.duplicate_current_tab()
     assert win.tabs.count() == 2
