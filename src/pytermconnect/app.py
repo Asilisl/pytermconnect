@@ -5,6 +5,7 @@ aucun appel réseau ni opération bloquante dans le thread GUI.
 AsyncSSH et Qt partagent la boucle qasync.
 """
 import asyncio
+import ctypes
 import sys
 from pathlib import Path
 
@@ -25,6 +26,10 @@ from .ui.main_window import MainWindow
 
 def main() -> int:
     app = QApplication(sys.argv)
+    if sys.platform == "win32":
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+            "PyTermConnect"
+        )
     app.setApplicationName("PyTermConnect")
     app.setOrganizationName("PyTermConnect")
     app.setApplicationVersion(__version__)
