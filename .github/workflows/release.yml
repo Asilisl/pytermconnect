@@ -32,7 +32,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -e ".[dev]"
       - run: powershell -ExecutionPolicy Bypass -File ./build_installer.ps1
-      - name: Create GitHub release
+      - name: Publish GitHub release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -41,8 +41,29 @@ jobs:
         run: |
           $msi = Get-Item dist/PyTermConnect-*.msi
           $checksum = Get-Item dist/PyTermConnect-*.msi.sha256
-          gh release create "$env:RELEASE_TAG" `
-            $msi.FullName `
-            $checksum.FullName `
-            --target main `
-            --generate-notes
+          $existingAssets = gh release view "$env:RELEASE_TAG" `
+            --json assets `
+            --jq ".assets[].name" 2>$null
+
+          if ($LASTEXITCODE -eq 0) {
+            foreach ($asset in $existingAssets) {
+              gh release delete-asset "$env:RELEASE_TAG" "$asset" --yes
+              if ($LASTEXITCODE -ne 0) {
+                throw "Impossible de supprimer l'asset $asset."
+              }
+            }
+            gh release upload "$env:RELEASE_TAG" `
+              $msi.FullName `
+              $checksum.FullName `
+              --clobber
+          } else {
+            gh release create "$env:RELEASE_TAG" `
+              $msi.FullName `
+              $checksum.FullName `
+              --target main `
+              --generate-notes
+          }
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Impossible de publier la release $env:RELEASE_TAG."
+          }
