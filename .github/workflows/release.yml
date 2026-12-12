@@ -17,9 +17,15 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Download tagged source
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          gh api "repos/$env:GITHUB_REPOSITORY/tarball/$env:RELEASE_TAG" > source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
+          Remove-Item source.tar.gz
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
