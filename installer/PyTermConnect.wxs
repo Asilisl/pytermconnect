@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product
+    Id="*"
+    Name="PyTermConnect"
+    Language="1033"
+    Codepage="1252"
+    Version="$(var.ProductVersion)"
+    Manufacturer="PyTermConnect"
+    UpgradeCode="{B5F933A4-2307-4D5C-A091-68955C9486BC}">
+
+    <Package
+      InstallerVersion="500"
+      Compressed="yes"
+      InstallScope="perMachine"
+      Platform="x64"
+      Description="PyTermConnect - Terminal SSH/SFTP/RDP" />
+
+    <MajorUpgrade
+      DowngradeErrorMessage="Une version plus recente de PyTermConnect est deja installee." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <Feature Id="MainFeature" Title="PyTermConnect" Level="1" AllowAdvertise="no">
+      <ComponentGroupRef Id="PyTermConnectFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="PyTermConnect" />
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="PyTermConnect" />
+      </Directory>
+    </Directory>
+
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="StartMenuShortcut" Guid="*" Win64="yes">
+        <Shortcut
+          Id="ApplicationStartMenuShortcut"
+          Name="PyTermConnect"
+          Description="Ouvrir PyTermConnect"
+          Target="[INSTALLFOLDER]PyTermConnect.exe"
+          WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder
+          Id="RemoveApplicationProgramsFolder"
+          Directory="ApplicationProgramsFolder"
+          On="uninstall" />
+        <RegistryValue
+          Root="HKCU"
+          Key="Software\PyTermConnect"
+          Name="installed"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <UIRef Id="WixUI_InstallDir" />
+  </Product>
+</Wix>

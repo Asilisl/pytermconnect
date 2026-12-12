@@ -1,0 +1,44 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  lint:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff
+      - run: ruff check src tests
+
+  test:
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen   # Qt headless pour pytest-qt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: pytest -v
+
+  build:
+    runs-on: windows-latest
+    needs: [lint, test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: powershell -ExecutionPolicy Bypass -File ./build_installer.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PyTermConnect-windows
+          path: |
+            dist/PyTermConnect/
+            dist/PyTermConnect-*.msi
+          if-no-files-found: error

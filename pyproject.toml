@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytermconnect"
+version = "0.1.0"
+description = "Terminal SSH/SFTP/RDP multi-onglets pour Windows (type MobaXterm)"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6>=6.6",
+    "qasync>=0.27",
+    "asyncssh>=2.16",
+    "cryptography>=42",
+    "pyte>=0.8.2",
+    "pywinpty>=2.2 ; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-qt>=4.4",
+    "ruff>=0.6",
+    "pyinstaller>=6",
+]
+
+[project.scripts]
+pytermconnect = "pytermconnect.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/pytermconnect/core/connection/ssh_session.py" = ["BLE001"]
+"src/pytermconnect/core/localshell/conpty.py" = ["BLE001"]

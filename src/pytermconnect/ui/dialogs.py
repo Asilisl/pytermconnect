@@ -1,0 +1,467 @@
+"""Dialogues phase 1 : demande de mot de passe et connexion rapide."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import asyncssh
+from PySide6.QtGui import QColor, QFont
+from PySide6.QtWidgets import (
+    QCheckBox,
+    QColorDialog,
+    QComboBox,
+    QDialog,
+    QFileDialog,
+    QFontComboBox,
+    QFormLayout,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QMessageBox,
+    QPushButton,
+    QSpinBox,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ..core.config import AuthMethod, SessionConfig, SessionKind
+from ..core.credential_vault import SavedSession
+from .terminal_widget import TerminalAppearance
+
+
+def ask_password(parent, host: str) -> str | None:
+    from PySide6.QtWidgets import QInputDialog
+    pwd, ok = QInputDialog.getText(
+        parent, "Authentification SSH",
+        f"Mot de passe pour {host} :", QLineEdit.EchoMode.Password,
+    )
+    return pwd if ok and pwd else None
+
+
+def ask_host_key(parent, host: str, port: int, key: asyncssh.SSHKey) -> bool:
+    fingerprint = key.get_fingerprint()
+    answer = QMessageBox.question(
+        parent,
+        "Vérification de la clé SSH",
+        f"La clé d’hôte de {host}:{port} n’est pas encore approuvée.\n\n"
+        f"Type : {key.get_algorithm()}\n"
+        f"Empreinte : {fingerprint}\n\n"
+        "Vérifiez cette empreinte auprès de l’administrateur du serveur "
+        "avant de faire confiance à cette clé.",
+        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+        QMessageBox.StandardButton.No,
+    )
+    if answer != QMessageBox.StandardButton.Yes:
+        return False
+
+    known_hosts = Path.home() / ".ssh" / "known_hosts"
+    try:
+        known_hosts.parent.mkdir(parents=True, exist_ok=True)
+        entry_host = host if port == 22 else f"[{host}]:{port}"
+        public_key = key.export_public_key("openssh").decode("ascii").strip()
+        needs_newline = known_hosts.exists() and known_hosts.stat().st_size > 0
+        if needs_newline:
+            with known_hosts.open("rb") as known_hosts_file:
+                known_hosts_file.seek(-1, 2)
+                needs_newline = known_hosts_file.read(1) != b"\n"
+        with known_hosts.open("a", encoding="utf-8", newline="\n") as known_hosts_file:
+            if needs_newline:
+                known_hosts_file.write("\n")
+            known_hosts_file.write(f"{entry_host} {public_key}\n")
+    except OSError as exc:
+        QMessageBox.warning(
+            parent,
+            "Clé SSH non enregistrée",
+            f"Impossible d’enregistrer la clé dans {known_hosts} : {exc}",
+        )
+        return False
+    return True
+
+
+class TerminalAppearanceDialog(QDialog):
+    def __init__(self, appearance: TerminalAppearance, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("Apparence du terminal")
+        self._foreground = appearance.foreground
+        self._background = appearance.background
+
+        self.font_combo = QFontComboBox()
+        self.font_combo.setCurrentFont(QFont(appearance.font_family))
+        self.font_size = QSpinBox()
+        self.font_size.setRange(6, 32)
+        self.font_size.setValue(appearance.font_size)
+        self.foreground_button = QPushButton()
+        self.background_button = QPushButton()
+        self._update_color_button(self.foreground_button, self._foreground)
+        self._update_color_button(self.background_button, self._background)
+        self.foreground_button.clicked.connect(self._choose_foreground)
+        self.background_button.clicked.connect(self._choose_background)
+
+        form = QFormLayout()
+        form.addRow("Police", self.font_combo)
+        form.addRow("Taille", self.font_size)
+        form.addRow("Couleur du texte", self.foreground_button)
+        form.addRow("Couleur de fond", self.background_button)
+
+        buttons = QHBoxLayout()
+        buttons.addStretch(1)
+        cancel = QPushButton("Annuler")
+        apply = QPushButton("Appliquer")
+        apply.setDefault(True)
+        cancel.clicked.connect(self.reject)
+        apply.clicked.connect(self.accept)
+        buttons.addWidget(cancel)
+        buttons.addWidget(apply)
+
+        layout = QVBoxLayout(self)
+        layout.addLayout(form)
+        layout.addLayout(buttons)
+
+    def appearance(self) -> TerminalAppearance:
+        return TerminalAppearance(
+            self.font_combo.currentFont().family(),
+            self.font_size.value(),
+            self._foreground,
+            self._background,
+        )
+
+    def _choose_foreground(self) -> None:
+        self._foreground = self._choose_color(self._foreground)
+        self._update_color_button(self.foreground_button, self._foreground)
+
+    def _choose_background(self) -> None:
+        self._background = self._choose_color(self._background)
+        self._update_color_button(self.background_button, self._background)
+
+    def _choose_color(self, current: str) -> str:
+        color = QColorDialog.getColor(QColor(current), self)
+        return color.name() if color.isValid() else current
+
+    @staticmethod
+    def _update_color_button(button: QPushButton, color: str) -> None:
+        button.setText(color)
+        button.setStyleSheet(f"background-color: {color};")
+
+
+class MasterPasswordDialog(QDialog):
+    def __init__(self, *, create: bool, parent=None) -> None:
+        super().__init__(parent)
+        self._create = create
+        self.setWindowTitle("Créer le coffre" if create else "Déverrouiller le coffre")
+
+        self.password_edit = QLineEdit()
+        self.password_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        form = QFormLayout()
+        form.addRow("Mot de passe maître", self.password_edit)
+        self.confirm_edit = None
+        if create:
+            self.confirm_edit = QLineEdit()
+            self.confirm_edit.setEchoMode(QLineEdit.EchoMode.Password)
+            form.addRow("Confirmer", self.confirm_edit)
+
+        self.error_label = QLabel()
+        self.error_label.setStyleSheet("color: #c42b1c;")
+        form.addRow(self.error_label)
+        if create:
+            notice = QLabel(
+                "Le mot de passe maître n’est pas enregistré. "
+                "S’il est perdu, le coffre ne pourra pas être récupéré."
+            )
+            notice.setWordWrap(True)
+            form.addRow(notice)
+        buttons = QHBoxLayout()
+        buttons.addStretch(1)
+        cancel = QPushButton("Annuler")
+        submit = QPushButton("Créer" if create else "Déverrouiller")
+        submit.setDefault(True)
+        cancel.clicked.connect(self.reject)
+        submit.clicked.connect(self._accept_if_valid)
+        buttons.addWidget(cancel)
+        buttons.addWidget(submit)
+
+        layout = QVBoxLayout(self)
+        layout.addLayout(form)
+        layout.addLayout(buttons)
+
+    def master_password(self) -> str:
+        return self.password_edit.text()
+
+    def _accept_if_valid(self) -> None:
+        password = self.master_password()
+        if not password:
+            self.error_label.setText("Le mot de passe maître est obligatoire.")
+            return
+        if self._create and len(password) < 12:
+            self.error_label.setText(
+                "Choisissez une phrase secrète d’au moins 12 caractères."
+            )
+            return
+        if self.confirm_edit is not None and password != self.confirm_edit.text():
+            self.error_label.setText("Les mots de passe ne correspondent pas.")
+            return
+        self.accept()
+
+
+class SavedSessionDialog(QDialog):
+    def __init__(self, saved: SavedSession | None = None, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("Modifier la session" if saved else "Nouvelle session SSH")
+        config = saved.config if saved else None
+        self._original_config = config
+        self._session_kind = config.kind if config else SessionKind.SSH
+        self.kind_combo = QComboBox()
+        self.kind_combo.addItem("SSH", SessionKind.SSH)
+        self.kind_combo.addItem("Bureau à distance (RDP)", SessionKind.RDP)
+        self.kind_combo.setCurrentIndex(self.kind_combo.findData(self._session_kind))
+        self.name_edit = QLineEdit(config.name if config else "")
+        self.host_edit = QLineEdit(config.host if config else "")
+        self.username_edit = QLineEdit(config.username if config else "")
+        self.port_spin = QSpinBox()
+        self.port_spin.setRange(1, 65535)
+        self.port_spin.setValue(config.effective_port if config else 22)
+        self.auth_combo = QComboBox()
+        self.auth_label = QLabel("Authentification SSH")
+        self.auth_combo.addItem("Mot de passe", AuthMethod.PASSWORD)
+        self.auth_combo.addItem("Clé privée", AuthMethod.PUBLIC_KEY)
+        self.auth_combo.addItem("Agent SSH", AuthMethod.AGENT)
+        if config:
+            self.auth_combo.setCurrentIndex(
+                self.auth_combo.findData(config.auth_method)
+            )
+        self.key_edit = QLineEdit(config.key_path if config else "")
+        self.password_edit = QLineEdit(saved.password if saved and saved.password else "")
+        self.password_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.password_row = QWidget()
+        password_layout = QHBoxLayout(self.password_row)
+        password_layout.setContentsMargins(0, 0, 0, 0)
+        password_layout.addWidget(self.password_edit)
+        self.key_row = QWidget()
+        key_layout = QHBoxLayout(self.key_row)
+        key_layout.setContentsMargins(0, 0, 0, 0)
+        key_layout.addWidget(self.key_edit)
+        browse = QPushButton("Parcourir…")
+        browse.clicked.connect(self._browse_key)
+        key_layout.addWidget(browse)
+
+        self.error_label = QLabel()
+        self.error_label.setStyleSheet("color: #c42b1c;")
+        self.rdp_width = QSpinBox()
+        self.rdp_width.setRange(640, 7680)
+        self.rdp_width.setValue(config.rdp_width if config else 1920)
+        self.rdp_height = QSpinBox()
+        self.rdp_height.setRange(480, 4320)
+        self.rdp_height.setValue(config.rdp_height if config else 1080)
+        self.rdp_fullscreen = QCheckBox("Plein écran")
+        self.rdp_fullscreen.setChecked(config.rdp_fullscreen if config else True)
+        self.rdp_width_label = QLabel("Largeur distante")
+        self.rdp_height_label = QLabel("Hauteur distante")
+
+        self.key_label = QLabel("Chemin de clé privée")
+        self.password_label = QLabel("Mot de passe SSH")
+        form = QFormLayout()
+        form.addRow("Nom", self.name_edit)
+        form.addRow("Type", self.kind_combo)
+        form.addRow("Hôte", self.host_edit)
+        form.addRow("Utilisateur", self.username_edit)
+        form.addRow("Port", self.port_spin)
+        form.addRow(self.auth_label, self.auth_combo)
+        form.addRow(self.key_label, self.key_row)
+        form.addRow(self.password_label, self.password_row)
+        form.addRow(self.rdp_width_label, self.rdp_width)
+        form.addRow(self.rdp_height_label, self.rdp_height)
+        form.addRow(self.rdp_fullscreen)
+        form.addRow(self.error_label)
+        self.auth_combo.currentIndexChanged.connect(self._update_auth_fields)
+        self.kind_combo.currentIndexChanged.connect(self._update_protocol_fields)
+        self._update_protocol_fields()
+
+        buttons = QHBoxLayout()
+        buttons.addStretch(1)
+        cancel = QPushButton("Annuler")
+        save = QPushButton("Enregistrer")
+        save.setDefault(True)
+        cancel.clicked.connect(self.reject)
+        save.clicked.connect(self._accept_if_valid)
+        buttons.addWidget(cancel)
+        buttons.addWidget(save)
+
+        layout = QVBoxLayout(self)
+        layout.addLayout(form)
+        layout.addLayout(buttons)
+
+    def saved_session(self) -> tuple[SessionConfig, str | None] | None:
+        kind = SessionKind(self.kind_combo.currentData())
+        auth_method = (
+            AuthMethod.PASSWORD if kind is SessionKind.RDP
+            else AuthMethod(self.auth_combo.currentData())
+        )
+        if self._original_config is None:
+            config = SessionConfig(
+                name=self.name_edit.text().strip(),
+                kind=kind,
+                host=self.host_edit.text().strip(),
+                username=self.username_edit.text().strip(),
+                port=self.port_spin.value(),
+                auth_method=auth_method,
+                key_path=self.key_edit.text().strip(),
+                rdp_width=self.rdp_width.value(),
+                rdp_height=self.rdp_height.value(),
+                rdp_fullscreen=self.rdp_fullscreen.isChecked(),
+            )
+        else:
+            config = SessionConfig.from_dict(self._original_config.to_dict())
+            config.name = self.name_edit.text().strip()
+            config.kind = kind
+            config.host = self.host_edit.text().strip()
+            config.username = self.username_edit.text().strip()
+            config.port = self.port_spin.value()
+            config.auth_method = auth_method
+            config.key_path = self.key_edit.text().strip()
+            config.rdp_width = self.rdp_width.value()
+            config.rdp_height = self.rdp_height.value()
+            config.rdp_fullscreen = self.rdp_fullscreen.isChecked()
+        try:
+            config.validate()
+        except ValueError as exc:
+            self.error_label.setText(str(exc))
+            return None
+        password = self.password_edit.text() or None
+        if config.auth_method is not AuthMethod.PASSWORD:
+            password = None
+        self.error_label.clear()
+        return config, password
+
+    def _accept_if_valid(self) -> None:
+        if self.saved_session() is not None:
+            self.accept()
+
+    def _browse_key(self) -> None:
+        key_path, _ = QFileDialog.getOpenFileName(self, "Choisir une clé SSH")
+        if key_path:
+            self.key_edit.setText(key_path)
+
+    def _update_auth_fields(self) -> None:
+        auth_method = AuthMethod(self.auth_combo.currentData())
+        is_ssh = self.kind_combo.currentData() == SessionKind.SSH
+        show_key = is_ssh and auth_method is AuthMethod.PUBLIC_KEY
+        show_password = not is_ssh or auth_method is AuthMethod.PASSWORD
+        self.key_row.setVisible(show_key)
+        self.key_label.setVisible(show_key)
+        self.password_row.setVisible(show_password)
+        self.password_label.setVisible(show_password)
+
+    def _update_protocol_fields(self) -> None:
+        kind = SessionKind(self.kind_combo.currentData())
+        if kind is not self._session_kind:
+            self.password_edit.clear()
+            previous_default_port = 3389 if self._session_kind is SessionKind.RDP else 22
+            if self.port_spin.value() == previous_default_port:
+                self.port_spin.setValue(3389 if kind is SessionKind.RDP else 22)
+            self._session_kind = kind
+
+        is_rdp = kind is SessionKind.RDP
+        self.auth_label.setVisible(not is_rdp)
+        self.auth_combo.setVisible(not is_rdp)
+        self.rdp_width_label.setVisible(is_rdp)
+        self.rdp_width.setVisible(is_rdp)
+        self.rdp_height_label.setVisible(is_rdp)
+        self.rdp_height.setVisible(is_rdp)
+        self.rdp_fullscreen.setVisible(is_rdp)
+        self.password_label.setText("Mot de passe RDP" if is_rdp else "Mot de passe SSH")
+        self._update_auth_fields()
+
+
+class QuickConnectDialog(QDialog):
+    """Hôte / utilisateur / port → SessionConfig éphémère (non sauvegardée)."""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("Connexion rapide SSH")
+        form = QFormLayout()
+        self.host_edit = QLineEdit()
+        self.host_edit.setPlaceholderText("exemple.com ou utilisateur@exemple.com")
+        self.user_edit = QLineEdit()
+        self.port_edit = QLineEdit("22")
+        self.auth_combo = QComboBox()
+        self.auth_combo.addItem("Mot de passe", AuthMethod.PASSWORD)
+        self.auth_combo.addItem("Clé privée", AuthMethod.PUBLIC_KEY)
+        self.auth_combo.addItem("Agent SSH", AuthMethod.AGENT)
+        self.key_edit = QLineEdit()
+        self.key_edit.setPlaceholderText("Chemin de la clé privée")
+        browse_button = QPushButton("Parcourir…")
+        browse_button.clicked.connect(self._browse_key)
+        key_row = QWidget()
+        key_layout = QHBoxLayout(key_row)
+        key_layout.setContentsMargins(0, 0, 0, 0)
+        key_layout.addWidget(self.key_edit)
+        key_layout.addWidget(browse_button)
+        self.key_row = key_row
+        self.scrollback_spin = QSpinBox()
+        self.scrollback_spin.setRange(0, 100000)
+        self.scrollback_spin.setValue(5000)
+        self.error_label = QLabel()
+        self.error_label.setStyleSheet("color: #c42b1c;")
+
+        form.addRow("Hôte", self.host_edit)
+        form.addRow("Utilisateur", self.user_edit)
+        form.addRow("Port", self.port_edit)
+        form.addRow("Authentification", self.auth_combo)
+        form.addRow("Clé privée", self.key_row)
+        form.addRow("Lignes d’historique", self.scrollback_spin)
+        form.addRow(self.error_label)
+        self.auth_combo.currentIndexChanged.connect(self._update_auth_fields)
+        self._update_auth_fields()
+
+        connect_btn = QPushButton("Se connecter")
+        connect_btn.setDefault(True)
+        connect_btn.clicked.connect(self._accept_if_valid)
+
+        layout = QVBoxLayout(self)
+        layout.addLayout(form)
+        layout.addWidget(connect_btn)
+
+    def _update_auth_fields(self) -> None:
+        self.key_row.setVisible(
+            AuthMethod(self.auth_combo.currentData()) is AuthMethod.PUBLIC_KEY
+        )
+
+    def _browse_key(self) -> None:
+        key_path, _ = QFileDialog.getOpenFileName(self, "Choisir une clé SSH")
+        if key_path:
+            self.key_edit.setText(key_path)
+
+    def _accept_if_valid(self) -> None:
+        if self.session_config() is not None:
+            self.accept()
+
+    def session_config(self) -> SessionConfig | None:
+        raw = self.host_edit.text().strip()
+        if not raw:
+            self.error_label.setText("L’hôte est obligatoire.")
+            return None
+        try:
+            port = int(self.port_edit.text())
+            if not 1 <= port <= 65535:
+                raise ValueError
+        except ValueError:
+            self.error_label.setText("Le port doit être compris entre 1 et 65535.")
+            return None
+
+        # Format accepté : "hôte" ou "utilisateur@hôte"
+        user, _, hostname = raw.rpartition("@") if "@" in raw else ("", "", raw)
+        user = user or self.user_edit.text().strip()
+        config = SessionConfig(
+            name=hostname,
+            host=hostname,
+            username=user,
+            port=port,
+            auth_method=AuthMethod(self.auth_combo.currentData()),
+            key_path=self.key_edit.text().strip(),
+            scrollback_lines=self.scrollback_spin.value(),
+        )
+        try:
+            config.validate()
+        except ValueError as exc:
+            self.error_label.setText(str(exc))
+            return None
+        self.error_label.clear()
+        return config
