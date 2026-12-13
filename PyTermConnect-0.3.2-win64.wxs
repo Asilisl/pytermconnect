@@ -1,0 +1,866 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Product Id="{C7A8AF8E-AABA-49C2-9C31-D8953EED034E}" Codepage="1252" Language="1033" Manufacturer="PyTermConnect" Name="PyTermConnect" UpgradeCode="{B5F933A4-2307-4D5C-A091-68955C9486BC}" Version="0.3.2">
+        <Package Comments="This installer database contains the logic and data required to install PyTermConnect." Compressed="yes" Description="PyTermConnect - Terminal SSH/SFTP/RDP/VNC" InstallerVersion="500" Languages="1033" Manufacturer="PyTermConnect" Platform="x64" />
+        <Directory Id="TARGETDIR" Name="SourceDir">
+            <Directory Id="DesktopFolder">
+                <Component Id="DesktopShortcut" Guid="{14CFA42F-9ABB-5A02-B713-264767B216AA}" Win64="yes">
+                    <RegistryValue Id="reg93CB465F665EBB8B5F8E6B20BF279890" Root="HKCU" Key="Software\PyTermConnect" Name="desktop_shortcut" Value="1" Type="integer" KeyPath="yes" />
+                    <Shortcut Id="ApplicationDesktopShortcut" Directory="DesktopFolder" Name="PyTermConnect" ShortName="i97je20m" Description="Ouvrir PyTermConnect" Icon="PyTermConnectIcon" IconIndex="0" WorkingDirectory="INSTALLFOLDER" Advertise="yes">
+                        <ShortcutProperty Id="scp9D44138D76A2F2E0EFEA766DA19842A6" Key="System.AppUserModel.ID" Value="PyTermConnect" />
+                    </Shortcut>
+                </Component>
+            </Directory>
+            <Directory Id="ProgramFiles64Folder">
+                <Directory Id="INSTALLFOLDER" Name="PyTermConnect" ShortName="9d8evxyb">
+                    <Component Id="cmp1CFE8BBD026BC00F82949C9C45F62263" Guid="{D02EE571-F1AC-5C6F-8453-ED1EFBC111A6}" Win64="yes">
+                        <File Id="filAD79572E7B2023BDAF0F06F82FA1F302" Name="PyTermConnect.exe" KeyPath="yes" ShortName="otwfwrlo.exe" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filAD79572E7B2023BDAF0F06F82FA1F302" />
+                    </Component>
+                    <Directory Id="dirB262A3C1EC64B1E8AB54055F45CD67B0" Name="_internal" ShortName="daebuvpg">
+                        <Component Id="cmp455AF36B357B399EF607E485351A1596" Guid="{CE70B717-00EB-58D7-B827-766D6B903090}" Win64="yes">
+                            <File Id="fil5460930107EB30771D16D7017FC3ABA4" Name="base_library.zip" KeyPath="yes" ShortName="lsgj7y63.zip" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil5460930107EB30771D16D7017FC3ABA4" />
+                        </Component>
+                        <Component Id="cmpA859A1703DE605928422106F6BD1BCC7" Guid="{95F4FAF7-D7C6-5AA4-9CF0-02E63B74368E}" Win64="yes">
+                            <File Id="filBE67EAA552DD2BE7DE3D022CC6B6A660" Name="libcrypto-3.dll" KeyPath="yes" ShortName="exkzjoyt.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filBE67EAA552DD2BE7DE3D022CC6B6A660" />
+                        </Component>
+                        <Component Id="cmp80F7FD2083A0BBA95716B9904A95A993" Guid="{31CD9F4B-FB4E-537E-8064-5CAC4B65FAB6}" Win64="yes">
+                            <File Id="fil7B0E333800BF0E1D9DD9E3527B16ABC9" Name="libffi-8.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil7B0E333800BF0E1D9DD9E3527B16ABC9" />
+                        </Component>
+                        <Component Id="cmpA1AFFF0164FCE4E5571BA56D085972C4" Guid="{1E291522-2A32-5258-8F23-080D831FB363}" Win64="yes">
+                            <File Id="filB18226D229580188C819F3ED128F53C3" Name="libssl-3.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filB18226D229580188C819F3ED128F53C3" />
+                        </Component>
+                        <Component Id="cmpC99BABFAB5C59375ECCAAFCFD7CAD0E6" Guid="{7A9210E4-976B-5309-9636-2E656FBCEC58}" Win64="yes">
+                            <File Id="fil1FAB81599FD32282E849C2AC87B76475" Name="pyexpat.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil1FAB81599FD32282E849C2AC87B76475" />
+                        </Component>
+                        <Component Id="cmp3AAF2C8807229530F4548434BF9302C4" Guid="{ED86E802-AADF-5117-8764-3B30FADB0065}" Win64="yes">
+                            <File Id="fil2FCCC0E67FE915A34039A6E527915288" Name="python3.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2FCCC0E67FE915A34039A6E527915288" />
+                        </Component>
+                        <Component Id="cmp38CECB57B849C535B00D4C12DB4CC604" Guid="{8B307414-1ECA-5ACF-8CEC-6A49261FEC24}" Win64="yes">
+                            <File Id="fil5B46432A41250F941C0D6D3AB02B5F5F" Name="python314.dll" KeyPath="yes" ShortName="wbyvqeg-.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil5B46432A41250F941C0D6D3AB02B5F5F" />
+                        </Component>
+                        <Component Id="cmp4486BD655AF0B5A15AB7DF8BB6CA4155" Guid="{A7E519A6-0D4D-5E68-AB3C-5F9286AA584D}" Win64="yes">
+                            <File Id="fil7542899A841DF5FA2C77097131378580" Name="select.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil7542899A841DF5FA2C77097131378580" />
+                        </Component>
+                        <Component Id="cmp3DB5FFF40251AA9BA92AB617AA2F2AFA" Guid="{71732A11-ADFD-506E-B00A-83EBF9D249D9}" Win64="yes">
+                            <File Id="fil57158B82295C4AD34D13AB4DAAC0F29F" Name="unicodedata.pyd" KeyPath="yes" ShortName="dfakkiwh.pyd" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil57158B82295C4AD34D13AB4DAAC0F29F" />
+                        </Component>
+                        <Component Id="cmp70F55DFA0C94A4A2301A9A3E09980C1D" Guid="{41EC15DF-AC03-5D59-8632-192BEB0906AB}" Win64="yes">
+                            <File Id="fil29E6A043A59EFB1E542FD30CBA6C46EC" Name="VCRUNTIME140.dll" KeyPath="yes" ShortName="7pcc_hli.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil29E6A043A59EFB1E542FD30CBA6C46EC" />
+                        </Component>
+                        <Component Id="cmpE5BADAF71D9DE3CA77F4E2E307652CDD" Guid="{E1FB24DA-FF2D-5815-9764-47CE34D6487E}" Win64="yes">
+                            <File Id="fil93A558B45B05763D95E70641A0F95B48" Name="VCRUNTIME140_1.dll" KeyPath="yes" ShortName="mgjxziue.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil93A558B45B05763D95E70641A0F95B48" />
+                        </Component>
+                        <Component Id="cmp739BF9E5C27195C27B62CC4E7EF17A94" Guid="{A5D9BA2A-E47C-5316-B113-68A12A2C048E}" Win64="yes">
+                            <File Id="fil7425DED7B507C22150F45D1851FA966F" Name="_asyncio.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil7425DED7B507C22150F45D1851FA966F" />
+                        </Component>
+                        <Component Id="cmp24ABAA76293BC90FF0D61CA9A1F909CD" Guid="{B24D956F-49E7-5673-8AE8-58801888FDB7}" Win64="yes">
+                            <File Id="fil86FC61EE7D045273932989E3CE9434D3" Name="_bz2.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil86FC61EE7D045273932989E3CE9434D3" />
+                        </Component>
+                        <Component Id="cmp87489F8EB340A18B8400A74522DD8B70" Guid="{58D1DE57-EEA9-5E73-AA78-565379D0BAF1}" Win64="yes">
+                            <File Id="fil9654397E6B46804E0DFAB0215799DF9F" Name="_cffi_backend.cp314-win_amd64.pyd" KeyPath="yes" ShortName="v0sh0-uc.pyd" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9654397E6B46804E0DFAB0215799DF9F" />
+                        </Component>
+                        <Component Id="cmp9D6747D4239DC49BEBA74809C95B2B11" Guid="{18C71968-AB80-5551-AE43-3CBDB7832DDC}" Win64="yes">
+                            <File Id="fil66D952C9FCCE46CFF49B74F8935E11C6" Name="_ctypes.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil66D952C9FCCE46CFF49B74F8935E11C6" />
+                        </Component>
+                        <Component Id="cmp622DC09C5B17F344E4CF47334CF63273" Guid="{647C0E2A-DA8A-5501-B597-40DB06447565}" Win64="yes">
+                            <File Id="fil75F515B68074FB2B053E9B7089885A07" Name="_decimal.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil75F515B68074FB2B053E9B7089885A07" />
+                        </Component>
+                        <Component Id="cmp523DFB93B01248DCBFCECE6A37036FFE" Guid="{89ABE514-C7F3-5BE2-A13E-A76C52E6363D}" Win64="yes">
+                            <File Id="fil6B084409D95A604AFF2F057F22147C76" Name="_hashlib.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil6B084409D95A604AFF2F057F22147C76" />
+                        </Component>
+                        <Component Id="cmpD83971BA26F0782E4C3C179A042DBFE2" Guid="{04B56DDD-1273-5989-9587-307B20C71307}" Win64="yes">
+                            <File Id="filA51CC0A80FDB04F106E8B41E4FED9228" Name="_lzma.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filA51CC0A80FDB04F106E8B41E4FED9228" />
+                        </Component>
+                        <Component Id="cmpA3351AE109A08F8C97E810294C5277A3" Guid="{E90C2550-765A-5CE4-8B74-AA7B2E16EBA6}" Win64="yes">
+                            <File Id="fil8CCA2945C0E691631B879B8659DF670B" Name="_multiprocessing.pyd" KeyPath="yes" ShortName="gvhbx_3z.pyd" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil8CCA2945C0E691631B879B8659DF670B" />
+                        </Component>
+                        <Component Id="cmpC8250A21DF73831900414DB8CC757976" Guid="{C1A05496-DAF4-5FE4-A954-36E1949AF667}" Win64="yes">
+                            <File Id="fil1006D03F703ED29C0E89A6DFBFAD98C3" Name="_overlapped.pyd" KeyPath="yes" ShortName="pmomnylr.pyd" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil1006D03F703ED29C0E89A6DFBFAD98C3" />
+                        </Component>
+                        <Component Id="cmpB444AFF7D1412AD3EF99FE00AEF4FD73" Guid="{9B5F3615-F699-564F-8498-8181B4E9266B}" Win64="yes">
+                            <File Id="fil2F322EB44FC33A654CA190D52601C3E4" Name="_queue.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2F322EB44FC33A654CA190D52601C3E4" />
+                        </Component>
+                        <Component Id="cmp7706B391760350892BEF41A80D6BDD44" Guid="{33DFDD23-6D38-5F0A-83CB-E27BBA6FDAB3}" Win64="yes">
+                            <File Id="fil0BBD57A62FD704449CF1180BBB2B356D" Name="_socket.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil0BBD57A62FD704449CF1180BBB2B356D" />
+                        </Component>
+                        <Component Id="cmpC021D9E6EA761779235C4AABAA8D9804" Guid="{D4B05DA7-E322-56E4-94A4-11CA04B46D4D}" Win64="yes">
+                            <File Id="filE67247DE75ABCCD4319D849FCC88327F" Name="_ssl.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filE67247DE75ABCCD4319D849FCC88327F" />
+                        </Component>
+                        <Component Id="cmp5AA432C5D4F4A3785FD4EAB1152E634A" Guid="{2341B9D7-F3FE-55E6-BB2F-7C9DDA8662CC}" Win64="yes">
+                            <File Id="fil4E62C404D4BDAEFF4E0F75EC01ACA487" Name="_uuid.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil4E62C404D4BDAEFF4E0F75EC01ACA487" />
+                        </Component>
+                        <Component Id="cmpE0F7F3D601D7AFC08DD9D8A42DB45316" Guid="{30616FC1-41B7-5DD6-B980-97D1A0E9211A}" Win64="yes">
+                            <File Id="fil9D2DB202C6BF08C3403B90683A2469C5" Name="_wmi.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9D2DB202C6BF08C3403B90683A2469C5" />
+                        </Component>
+                        <Component Id="cmp927B8F0DF0C163866647F2C498333DB2" Guid="{CB46D67A-5EC0-5A8B-88AC-9EDB77E7E031}" Win64="yes">
+                            <File Id="fil2FE6FED68A4DB03BF6F4FE6754097133" Name="_zstd.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2FE6FED68A4DB03BF6F4FE6754097133" />
+                        </Component>
+                        <Directory Id="dirCD00DF73A2407FEF2EAA888C8614F480" Name="cryptography-51.0.1.dist-info" ShortName="kqcogkvt">
+                            <Component Id="cmp339471AB5744895601A05FFD7B4443A8" Guid="{E0643A9C-72B3-5469-B7F0-AEBF6EB61EFC}" Win64="yes">
+                                <File Id="filC0E5492C8D2E14DA0D17425C63AF3796" Name="INSTALLER" KeyPath="yes" ShortName="rfnc2ozn" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filC0E5492C8D2E14DA0D17425C63AF3796" />
+                            </Component>
+                            <Component Id="cmp3A821DABD4291FB6A86E6F0E59905E31" Guid="{43BDB6A6-9EED-5E47-8389-50D18C944968}" Win64="yes">
+                                <File Id="fil17D6818E2A7ACECE239BCDA25777282D" Name="METADATA" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil17D6818E2A7ACECE239BCDA25777282D" />
+                            </Component>
+                            <Component Id="cmp75BBCD0BC18B73914533CAF26F6DE1BB" Guid="{C93201B1-BF2D-5C1F-AF03-54C41F565E32}" Win64="yes">
+                                <File Id="filD101862E53836CF6F053B435A9298A79" Name="RECORD" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD101862E53836CF6F053B435A9298A79" />
+                            </Component>
+                            <Component Id="cmp947CF159649CC057011699B8C703B292" Guid="{5EFB1FF9-239F-536A-8A2E-D37E18AB727B}" Win64="yes">
+                                <File Id="filAF7B14BC89DEFBBC50A5076A2B46E770" Name="WHEEL" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filAF7B14BC89DEFBBC50A5076A2B46E770" />
+                            </Component>
+                            <Directory Id="dirEB221EFE51E8D848A9D10E35139CE34C" Name="licenses">
+                                <Component Id="cmp3A722FA4403414E3298A3461A944F903" Guid="{721A20BC-18B1-562B-842C-FF34883C6BBF}" Win64="yes">
+                                    <File Id="fil1488B2E152F45B49AB2BC274150B53A9" Name="LICENSE" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil1488B2E152F45B49AB2BC274150B53A9" />
+                                </Component>
+                                <Component Id="cmp347778116A3CC327ED8BCE9AC9DBB04F" Guid="{33D4B466-52B0-5301-991A-E124B622E0B7}" Win64="yes">
+                                    <File Id="filF9A2005CB1229E3AF8ACB954EEC6FB2E" Name="LICENSE.APACHE" KeyPath="yes" ShortName="ehkvh4rm.apa" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filF9A2005CB1229E3AF8ACB954EEC6FB2E" />
+                                </Component>
+                                <Component Id="cmp4020EB60D7BE6F90099F9C080219A734" Guid="{A920C42D-9D4D-5724-BE97-31578D40157F}" Win64="yes">
+                                    <File Id="fil3B02BE74EF6E52E36473DCF74D8826D9" Name="LICENSE.BSD" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil3B02BE74EF6E52E36473DCF74D8826D9" />
+                                </Component>
+                            </Directory>
+                            <Directory Id="dir0C3C04DD108A18B3523498AF2FCA5090" Name="sboms">
+                                <Component Id="cmp8167D39F2EB89F15F3A32D1182BA1C8E" Guid="{21A26C6A-7C48-5CB8-BF2A-1E561E6B5BA7}" Win64="yes">
+                                    <File Id="fil9F9900D8BE093DEDDB5152794A07A90E" Name="cryptography-rust.cyclonedx.json" KeyPath="yes" ShortName="mpb-x6sx.jso" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9F9900D8BE093DEDDB5152794A07A90E" />
+                                </Component>
+                                <Component Id="cmp4724ACFB8CE57F518B211FBCE4AC174C" Guid="{EE095EF9-F873-5BFD-BCFA-C11156730145}" Win64="yes">
+                                    <File Id="fil20B09A007070EDDC1E372497E38325E3" Name="sbom.json" KeyPath="yes" ShortName="efx1grxu.jso" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil20B09A007070EDDC1E372497E38325E3" />
+                                </Component>
+                            </Directory>
+                        </Directory>
+                        <Directory Id="dir5810A859F62292D8D81B90460BB820D7" Name="PySide6">
+                            <Component Id="cmp0F6207BFDC072A5721DFF3E6D805BD11" Guid="{F5A83CAF-9481-5CB0-A36E-C348FC3F685B}" Win64="yes">
+                                <File Id="fil21743AC8C45B5E6B1535A685E0BA057A" Name="MSVCP140.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil21743AC8C45B5E6B1535A685E0BA057A" />
+                            </Component>
+                            <Component Id="cmp9529A5FDA76E7BD81A4BAD8FC7DB178F" Guid="{80796A56-2DAF-52C6-945E-404520EEF9DD}" Win64="yes">
+                                <File Id="filB93BF6683D70876CE1468B0DCA080A66" Name="MSVCP140_1.dll" KeyPath="yes" ShortName="ufirjgt1.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filB93BF6683D70876CE1468B0DCA080A66" />
+                            </Component>
+                            <Component Id="cmpFF8F1E7E7E21BC4D7D69EDC0DEF5A232" Guid="{3523C1F4-E2E7-5C8F-A5E4-409D5A0B5414}" Win64="yes">
+                                <File Id="fil2287F816439B33E9177A0F4F33226846" Name="MSVCP140_2.dll" KeyPath="yes" ShortName="rrkze4uo.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2287F816439B33E9177A0F4F33226846" />
+                            </Component>
+                            <Component Id="cmpBC438ED2CF0C4D219802C953CF13FEA1" Guid="{80E39DD2-654F-5161-8CFA-07CFE037E24F}" Win64="yes">
+                                <File Id="fil140CF39F4A0EB08A79F6FA8E4D6D23CA" Name="opengl32sw.dll" KeyPath="yes" ShortName="an3-_71k.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil140CF39F4A0EB08A79F6FA8E4D6D23CA" />
+                            </Component>
+                            <Component Id="cmp58D1F43D5172D8EE4498886005D43EF1" Guid="{76D41FE1-AF98-5FAA-A8A7-FF0F8D370DE0}" Win64="yes">
+                                <File Id="fil74DBC4EA7D93FC792436D6399237D316" Name="pyside6.abi3.dll" KeyPath="yes" ShortName="dvwyx3jp.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil74DBC4EA7D93FC792436D6399237D316" />
+                            </Component>
+                            <Component Id="cmpF4DA7ABBBCB2BDB7FCCCA86F9F60E52B" Guid="{631D247B-204C-5BBD-A868-EA28D3D74F8C}" Win64="yes">
+                                <File Id="fil0B718BD5D4942601FC6749F34F27A8BA" Name="Qt6Core.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil0B718BD5D4942601FC6749F34F27A8BA" />
+                            </Component>
+                            <Component Id="cmp873690CAD371BDE2732CB0F2F089292A" Guid="{A7E191FE-046A-50C2-97D0-3E5372F3D95E}" Win64="yes">
+                                <File Id="filBD0449F179CE553B9A49D0A67CDD3BEA" Name="Qt6Gui.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filBD0449F179CE553B9A49D0A67CDD3BEA" />
+                            </Component>
+                            <Component Id="cmp22B2ADE282A96E60A285863CC90404F7" Guid="{EEBD412F-4D7F-5D8B-B538-9A8AF8640063}" Win64="yes">
+                                <File Id="filD1688C1E737CFD2F820BC6EA567C49D2" Name="Qt6Network.dll" KeyPath="yes" ShortName="5pl2dsc1.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD1688C1E737CFD2F820BC6EA567C49D2" />
+                            </Component>
+                            <Component Id="cmpF562D7B217259E5DAB9D60ADE1B5806F" Guid="{896AC051-D0A4-5796-8EAA-4534AC69FEFF}" Win64="yes">
+                                <File Id="filD88831BFDA64E3E577973E95CB048C79" Name="Qt6OpenGL.dll" KeyPath="yes" ShortName="atifq8s4.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD88831BFDA64E3E577973E95CB048C79" />
+                            </Component>
+                            <Component Id="cmpB5D7D8C145C4E7E8F1625A293C91ADB4" Guid="{6DD85FD9-1EB0-57EC-805E-24B58BD0FD10}" Win64="yes">
+                                <File Id="fil7D1247A86FAE7F87F1EC9427114ED0F1" Name="Qt6Pdf.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil7D1247A86FAE7F87F1EC9427114ED0F1" />
+                            </Component>
+                            <Component Id="cmp1B1AB26DC9C529D005F6BB0DD348030B" Guid="{E39AF3B4-7BDE-5231-A765-DE03D6393AB4}" Win64="yes">
+                                <File Id="fil5093926141D60F54F07BB045D1431B9F" Name="Qt6Qml.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil5093926141D60F54F07BB045D1431B9F" />
+                            </Component>
+                            <Component Id="cmp075BADC0837E4561FB71B6166168DD39" Guid="{5C186BFC-DDD8-509D-8762-75E814F26290}" Win64="yes">
+                                <File Id="filDDA76AE7F4B415E36867FE62A8BB2079" Name="Qt6QmlMeta.dll" KeyPath="yes" ShortName="dj3zuffh.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filDDA76AE7F4B415E36867FE62A8BB2079" />
+                            </Component>
+                            <Component Id="cmp2F714146336D869B84E599E956731AC0" Guid="{FDF56B1B-FA90-5415-B65A-526CE0FAC7D9}" Win64="yes">
+                                <File Id="fil9D8A0745673966F2B9D394A0C29D3389" Name="Qt6QmlModels.dll" KeyPath="yes" ShortName="3fcinnvt.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9D8A0745673966F2B9D394A0C29D3389" />
+                            </Component>
+                            <Component Id="cmp1C038022977D2C6353FE13A4F02ADF4B" Guid="{0CB4F7BD-BDF1-563D-A7B1-29774A78A30F}" Win64="yes">
+                                <File Id="fil2B183A0EA5D3470127DE654428FF0056" Name="Qt6QmlWorkerScript.dll" KeyPath="yes" ShortName="hql0aqn8.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2B183A0EA5D3470127DE654428FF0056" />
+                            </Component>
+                            <Component Id="cmp8C85EC013B737A985D98973DBEECE750" Guid="{C5E1F273-2D34-52DD-ABD5-15838B3AB8CA}" Win64="yes">
+                                <File Id="fil8054CE04F5C981E17A8969CDC61A812F" Name="Qt6Quick.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil8054CE04F5C981E17A8969CDC61A812F" />
+                            </Component>
+                            <Component Id="cmp64AFE1F53F4A0DBC9F456F2296560FFD" Guid="{422F7140-51C4-56C4-9CED-9A4790163EDB}" Win64="yes">
+                                <File Id="fil627ACA818775C3CD171C73E5F54DB614" Name="Qt6Svg.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil627ACA818775C3CD171C73E5F54DB614" />
+                            </Component>
+                            <Component Id="cmp464364E4AA5D0B5444205DAA015B4C8C" Guid="{0E394718-7243-54D1-80BA-E523332C85E6}" Win64="yes">
+                                <File Id="fil79F4E9B27DA2FD4F18760311108C0569" Name="Qt6VirtualKeyboard.dll" KeyPath="yes" ShortName="v7jx-kzb.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil79F4E9B27DA2FD4F18760311108C0569" />
+                            </Component>
+                            <Component Id="cmp048D65BED50EB2B5F2373E97F0CCC95A" Guid="{8F7CB287-3C42-5E0C-90A9-009F1018AE45}" Win64="yes">
+                                <File Id="filEBDD871401FDA2058BC28DFBA0801F3F" Name="Qt6Widgets.dll" KeyPath="yes" ShortName="gasundmw.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filEBDD871401FDA2058BC28DFBA0801F3F" />
+                            </Component>
+                            <Component Id="cmp7C4326DAA73D9C29AC3BD58AE85A2F3C" Guid="{E34BFE46-66D0-5F9F-8421-80FC33F7102A}" Win64="yes">
+                                <File Id="fil68A2352B9CF53247D09A1973CF90D0B2" Name="QtCore.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil68A2352B9CF53247D09A1973CF90D0B2" />
+                            </Component>
+                            <Component Id="cmpD670D2E0633AD5E90F1B659FA4C7EF80" Guid="{5D012B30-49FB-504A-934E-AF62A5DC5079}" Win64="yes">
+                                <File Id="fil43AFD6C120CE2D074AF1CCAD29E82EEA" Name="QtGui.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil43AFD6C120CE2D074AF1CCAD29E82EEA" />
+                            </Component>
+                            <Component Id="cmpCA53C38C61632B3A81F5EEFDF6ADA4A7" Guid="{716B6DB5-F755-5E16-A8BE-420E4B08951D}" Win64="yes">
+                                <File Id="filEEA8AF6F7ADD22B7AD05679DEF19B338" Name="QtNetwork.pyd" KeyPath="yes" ShortName="hdlisqrc.pyd" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filEEA8AF6F7ADD22B7AD05679DEF19B338" />
+                            </Component>
+                            <Component Id="cmp52446FF859C423B0CA80572043AD0F96" Guid="{7D1DE8A6-2CEF-5499-901E-2EC36C8310AE}" Win64="yes">
+                                <File Id="fil49B06D241F2E2C33CEA02EA7CA67432B" Name="QtWidgets.pyd" KeyPath="yes" ShortName="hnq368af.pyd" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil49B06D241F2E2C33CEA02EA7CA67432B" />
+                            </Component>
+                            <Component Id="cmpFA76D4DEB74A6360D46364F3C6B6166D" Guid="{EBA9CB10-7ACD-5F01-AC8B-AEC6F95F4DD7}" Win64="yes">
+                                <File Id="fil24840D7371A787E032C721852A4F2B2F" Name="VCRUNTIME140.dll" KeyPath="yes" ShortName="936vwovc.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil24840D7371A787E032C721852A4F2B2F" />
+                            </Component>
+                            <Component Id="cmp381539DEEE993BAEAF81AEB48CBBBFA8" Guid="{DF5B768E-8267-5F8E-A9FC-7516F00CEBB6}" Win64="yes">
+                                <File Id="fil26D78237CB97E5DEE4610A4F1A08BCA1" Name="VCRUNTIME140_1.dll" KeyPath="yes" ShortName="dpnwx3cj.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil26D78237CB97E5DEE4610A4F1A08BCA1" />
+                            </Component>
+                            <Directory Id="dir7CCE5171E7DE7FE9790579C10362E1AF" Name="translations" ShortName="zvytiqqq">
+                                <Component Id="cmp600637FF13ED2B7D8D1C39DF898DCE13" Guid="{FD3AC94D-06BB-5B96-A341-4FA9EDE1B83C}" Win64="yes">
+                                    <File Id="fil17E24C619300D788AB8022C1CB5EFF9D" Name="qtbase_ar.qm" KeyPath="yes" ShortName="kp_znfuz.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil17E24C619300D788AB8022C1CB5EFF9D" />
+                                </Component>
+                                <Component Id="cmp68E3E2F76190198E8CD2B5DC803649F3" Guid="{056D4E70-DD52-503C-B3FC-C5D98264790B}" Win64="yes">
+                                    <File Id="fil1DCC2C3DD727797AD5C9F5B3C64D553A" Name="qtbase_bg.qm" KeyPath="yes" ShortName="keh6p2bo.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil1DCC2C3DD727797AD5C9F5B3C64D553A" />
+                                </Component>
+                                <Component Id="cmpD8623CABD7638612B6111D22301D06FB" Guid="{B26E978C-F846-5A62-8425-A8E11AF7027C}" Win64="yes">
+                                    <File Id="filE5CD2A75EEB3E0BD30A116347FAFC552" Name="qtbase_ca.qm" KeyPath="yes" ShortName="3zljhn-n.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filE5CD2A75EEB3E0BD30A116347FAFC552" />
+                                </Component>
+                                <Component Id="cmp1DD7819FD99B350E201E17F0DEDBD38F" Guid="{7AD814E3-E7B1-5DA8-AE16-673366627016}" Win64="yes">
+                                    <File Id="fil5262B72C520761CF1D007090865A0CCE" Name="qtbase_cs.qm" KeyPath="yes" ShortName="ngdfs68n.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil5262B72C520761CF1D007090865A0CCE" />
+                                </Component>
+                                <Component Id="cmpF842B5E60C24665DD911ADE2980C8CCC" Guid="{05440E35-8102-593B-B491-F8977DA227F1}" Win64="yes">
+                                    <File Id="filF595934FB8CAA9B3B20F4168E9855CEE" Name="qtbase_da.qm" KeyPath="yes" ShortName="vhzicsck.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filF595934FB8CAA9B3B20F4168E9855CEE" />
+                                </Component>
+                                <Component Id="cmp76EF262BAA7F9C31960CDD20C2489ABF" Guid="{81DF7C6A-7D02-51AF-A2BD-BCC338960956}" Win64="yes">
+                                    <File Id="fil124A3A06086D9D2925E0B1B45AAFB9BC" Name="qtbase_de.qm" KeyPath="yes" ShortName="nyqehmcd.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil124A3A06086D9D2925E0B1B45AAFB9BC" />
+                                </Component>
+                                <Component Id="cmp95EAC8FC52BDC16683D8EE7DC81DD116" Guid="{9E4D4E7A-2B64-53AD-9569-BE53CC2E5111}" Win64="yes">
+                                    <File Id="fil2D81032BCBF6152FF8B19817511BCFC9" Name="qtbase_en.qm" KeyPath="yes" ShortName="o1myhr3l.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2D81032BCBF6152FF8B19817511BCFC9" />
+                                </Component>
+                                <Component Id="cmpC25F393E1B01FB87EC7021E5A0B40151" Guid="{9ABEB9AA-1D1A-5083-8ED6-2FE02DE79C77}" Win64="yes">
+                                    <File Id="filD971445D892114D185D482D9C8A1F645" Name="qtbase_es.qm" KeyPath="yes" ShortName="dte3_hk4.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD971445D892114D185D482D9C8A1F645" />
+                                </Component>
+                                <Component Id="cmp324619C657E91CA93BDB5DA6FC262AB4" Guid="{F0FD925C-DFFA-504E-AC3C-B7458B2067E0}" Win64="yes">
+                                    <File Id="filC76A2FB963A48974A5F4D13059A9C7E0" Name="qtbase_fa.qm" KeyPath="yes" ShortName="pzib-uk1.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filC76A2FB963A48974A5F4D13059A9C7E0" />
+                                </Component>
+                                <Component Id="cmp648494F8DF76B526B64E795DAB176242" Guid="{713E90CE-C8E4-554F-8DC5-2E7F3EB11DE3}" Win64="yes">
+                                    <File Id="filD587413EC2A00B02717D21156F5C3663" Name="qtbase_fi.qm" KeyPath="yes" ShortName="dbamifgt.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD587413EC2A00B02717D21156F5C3663" />
+                                </Component>
+                                <Component Id="cmp31EAD56A0988311DDCEFF5438E4006C3" Guid="{21B6D08C-5DDB-5F9B-A9F3-A67ECBD0A37F}" Win64="yes">
+                                    <File Id="fil4BDC2240C7979FD32757EDF1F4437184" Name="qtbase_fr.qm" KeyPath="yes" ShortName="tebpcibv.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil4BDC2240C7979FD32757EDF1F4437184" />
+                                </Component>
+                                <Component Id="cmp3B1E0C70E981B8C54C0D63C943B8D729" Guid="{BD974E77-0232-5DB4-9384-406E6A3D4DAA}" Win64="yes">
+                                    <File Id="fil953B76F564BB1CB94AD613C035729EC0" Name="qtbase_gd.qm" KeyPath="yes" ShortName="ioecqqkb.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil953B76F564BB1CB94AD613C035729EC0" />
+                                </Component>
+                                <Component Id="cmpAA9DB37F203980AC0F5D1C8FBEFB6813" Guid="{69DBFAD6-F667-5A53-8897-329A1DA93188}" Win64="yes">
+                                    <File Id="filF70F18B76FCFF313F99F02CCF4D2E000" Name="qtbase_he.qm" KeyPath="yes" ShortName="nv1xp_oh.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filF70F18B76FCFF313F99F02CCF4D2E000" />
+                                </Component>
+                                <Component Id="cmp915B658A9A464F55A3DD589164E7D741" Guid="{9AD7F7C0-3D5F-5C0F-9E91-3C66B578FDD1}" Win64="yes">
+                                    <File Id="fil2CD1DBB24F3C37D7457A9F1F620E8147" Name="qtbase_hr.qm" KeyPath="yes" ShortName="ppz8lq1a.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2CD1DBB24F3C37D7457A9F1F620E8147" />
+                                </Component>
+                                <Component Id="cmp4BF2A06DC3CE3C75CF1717409C0F4D52" Guid="{B9C0267C-41D8-5B3E-BCDB-2C346663D5E4}" Win64="yes">
+                                    <File Id="filFBE6506A74179F2370EF7DF10D84453F" Name="qtbase_hu.qm" KeyPath="yes" ShortName="nmgwcamt.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filFBE6506A74179F2370EF7DF10D84453F" />
+                                </Component>
+                                <Component Id="cmp72FDF49F86FBAB3D860145A732F60C9E" Guid="{2E2ADBCD-ECA1-5023-A3A7-B71834F85A12}" Win64="yes">
+                                    <File Id="fil947AC8C6F9A6FEB8D70A9FCCD613876B" Name="qtbase_it.qm" KeyPath="yes" ShortName="rrz-7rzr.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil947AC8C6F9A6FEB8D70A9FCCD613876B" />
+                                </Component>
+                                <Component Id="cmpFFEFBAFC2CCEE8A48777E75818904815" Guid="{6B5BF3C7-2A09-56AD-AD94-087A6394A6E5}" Win64="yes">
+                                    <File Id="filD110D0093309F27DCC92B127EFFDB1ED" Name="qtbase_ja.qm" KeyPath="yes" ShortName="8jrfzcha.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD110D0093309F27DCC92B127EFFDB1ED" />
+                                </Component>
+                                <Component Id="cmp2BE23B1CD40EC3B210B3BE13A05BAC3D" Guid="{2B1CBB5C-47E1-5010-A68B-84F772975814}" Win64="yes">
+                                    <File Id="fil3995DDA5663B38B40615E090B38BF501" Name="qtbase_ka.qm" KeyPath="yes" ShortName="yzjwqbpn.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil3995DDA5663B38B40615E090B38BF501" />
+                                </Component>
+                                <Component Id="cmp305015A3E1926C98D1F7A0D056B593BA" Guid="{798B9755-B200-5B17-A1F8-26E6E9577516}" Win64="yes">
+                                    <File Id="fil5D41BB8CB3751299C5A7F651224755EC" Name="qtbase_kk.qm" KeyPath="yes" ShortName="rgt0-a4u.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil5D41BB8CB3751299C5A7F651224755EC" />
+                                </Component>
+                                <Component Id="cmpD135DEEB11BF5C61693D93D6CA159629" Guid="{56D55B3A-19D7-5DC1-8119-BC2BDA90D782}" Win64="yes">
+                                    <File Id="fil43031772CEED843680B5F11AC66D36CC" Name="qtbase_ko.qm" KeyPath="yes" ShortName="rs42wijl.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil43031772CEED843680B5F11AC66D36CC" />
+                                </Component>
+                                <Component Id="cmp38DC2D823487F1909F3F623477286941" Guid="{43308CDB-7763-50D3-995A-71C6146B6019}" Win64="yes">
+                                    <File Id="filD88B69F500D1A74DDFEE6E78B940A6A0" Name="qtbase_lg.qm" KeyPath="yes" ShortName="aezjhghd.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD88B69F500D1A74DDFEE6E78B940A6A0" />
+                                </Component>
+                                <Component Id="cmp1A5190E9973F2E087237E3B98A82C2D3" Guid="{695995D5-A924-5D11-B4F8-9633A2EE464F}" Win64="yes">
+                                    <File Id="filA027F915EF3FAF88AFA61E2D0B13B663" Name="qtbase_lv.qm" KeyPath="yes" ShortName="h2gexelx.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filA027F915EF3FAF88AFA61E2D0B13B663" />
+                                </Component>
+                                <Component Id="cmpC7EE6C3EB9E27EC52A82F2EC0555C62C" Guid="{17918646-9689-59F2-A9A9-E48C0FCC5C36}" Win64="yes">
+                                    <File Id="fil694C879136B594F3FBC09220CA4880CD" Name="qtbase_nl.qm" KeyPath="yes" ShortName="vpvsmytd.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil694C879136B594F3FBC09220CA4880CD" />
+                                </Component>
+                                <Component Id="cmpF2DE9BE641FEC2E2B97D3719190415FF" Guid="{0ECF474E-FAC9-5498-8234-164AB176B868}" Win64="yes">
+                                    <File Id="fil0350E995A3057C1343A8B8CE02190EAA" Name="qtbase_nn.qm" KeyPath="yes" ShortName="5mvkzi-y.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil0350E995A3057C1343A8B8CE02190EAA" />
+                                </Component>
+                                <Component Id="cmpDFEC514B3EAA5B5AB6DDF9FA83E030C3" Guid="{79E8340D-0C8E-5FCE-BBAD-2B874CD79100}" Win64="yes">
+                                    <File Id="filCCD0BF0D0835F83653C7BA0C6FD842F8" Name="qtbase_pl.qm" KeyPath="yes" ShortName="h9hcugcg.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filCCD0BF0D0835F83653C7BA0C6FD842F8" />
+                                </Component>
+                                <Component Id="cmp9DFC5F3E6C99D80668D743CE796BFF73" Guid="{4D5A0054-16A6-5586-A622-5D2C04E0F531}" Win64="yes">
+                                    <File Id="fil3EBF59CAB4D42A9DE7D6BD8DE253C7EA" Name="qtbase_pt_BR.qm" KeyPath="yes" ShortName="inu5n1cy.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil3EBF59CAB4D42A9DE7D6BD8DE253C7EA" />
+                                </Component>
+                                <Component Id="cmp7085DD6F626660B49BBE536BAF3C751E" Guid="{96DD73DB-3FFC-5571-ABE2-45B06008E492}" Win64="yes">
+                                    <File Id="filC89CB89CAF7B93FFEDDC7E5CFAB1B54C" Name="qtbase_ru.qm" KeyPath="yes" ShortName="neahur_m.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filC89CB89CAF7B93FFEDDC7E5CFAB1B54C" />
+                                </Component>
+                                <Component Id="cmpFC92FB3A1B176D30FB7BC13420AF5D10" Guid="{5840A896-A822-5CE0-A122-13797B461F60}" Win64="yes">
+                                    <File Id="filDC7994AD4955216A312C86EB5413ED57" Name="qtbase_sk.qm" KeyPath="yes" ShortName="qefszumb.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filDC7994AD4955216A312C86EB5413ED57" />
+                                </Component>
+                                <Component Id="cmp8761F022978E6423AA17054360EE0702" Guid="{69067134-CBBF-53C0-9989-2F39EA9AEB25}" Win64="yes">
+                                    <File Id="fil2695593E2F2DEB7F0DEB1237C218200F" Name="qtbase_sv.qm" KeyPath="yes" ShortName="3zcbmcmp.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2695593E2F2DEB7F0DEB1237C218200F" />
+                                </Component>
+                                <Component Id="cmp1F060CAAE3B654E26191114FDDC41BB9" Guid="{EB864A34-FCFF-5B3F-B796-F1069E0DC41A}" Win64="yes">
+                                    <File Id="filC15A277AA475326296EA9DB4B798325D" Name="qtbase_tr.qm" KeyPath="yes" ShortName="fprc6d87.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filC15A277AA475326296EA9DB4B798325D" />
+                                </Component>
+                                <Component Id="cmpED4A6DAB672B5551DC9CCD6AEDA2A802" Guid="{5D2BA42B-1226-52E2-ABB3-F83255B52E70}" Win64="yes">
+                                    <File Id="filE36A568FCEF71F6648ED3B826B965B40" Name="qtbase_uk.qm" KeyPath="yes" ShortName="xibfmphk.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filE36A568FCEF71F6648ED3B826B965B40" />
+                                </Component>
+                                <Component Id="cmp6B9C86534453E948E7B179EFC62AE5CB" Guid="{357BE2C9-0D4D-5ABE-B45B-0078C5DB2D7F}" Win64="yes">
+                                    <File Id="fil15710556DEA8EF7E57CC954C26F6EC55" Name="qtbase_zh_CN.qm" KeyPath="yes" ShortName="m_a_5itm.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil15710556DEA8EF7E57CC954C26F6EC55" />
+                                </Component>
+                                <Component Id="cmp5EAD8F49BFAECF7B499D8AE9ABF73FD9" Guid="{0BED60A3-0461-5480-A836-67453028BE26}" Win64="yes">
+                                    <File Id="filC9E53E770B73EE0373A56FA8EB52D487" Name="qtbase_zh_TW.qm" KeyPath="yes" ShortName="bkyz9s0z.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filC9E53E770B73EE0373A56FA8EB52D487" />
+                                </Component>
+                                <Component Id="cmpD7B242284AF9B9E3D8263D76E4F565C7" Guid="{ADADAD7D-932C-5286-9E2C-A39C7DFE868B}" Win64="yes">
+                                    <File Id="fil1EE0189707892A0A0455F52D4CAB95E7" Name="qt_ar.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil1EE0189707892A0A0455F52D4CAB95E7" />
+                                </Component>
+                                <Component Id="cmp25685E31B3FB8817E9AEC5371D8A5594" Guid="{DFAD0D6E-AEA0-5BB9-AC60-30E6D33D415C}" Win64="yes">
+                                    <File Id="fil57A15C4BFE6A4A7B11697229EBA89691" Name="qt_bg.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil57A15C4BFE6A4A7B11697229EBA89691" />
+                                </Component>
+                                <Component Id="cmp463362076D8A9E2AEC01A0F541E34DA9" Guid="{19E4E9C0-D8C9-5D51-B6AE-35F5F2976BF1}" Win64="yes">
+                                    <File Id="fil8492986172C633630FBC641772EA67D9" Name="qt_ca.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil8492986172C633630FBC641772EA67D9" />
+                                </Component>
+                                <Component Id="cmp74B9EA9CE476392CDC2C6C546A83F04C" Guid="{B35CD870-6878-5AE8-80F0-DBB7D2D8EAC6}" Win64="yes">
+                                    <File Id="fil9E540F0D32B5F2DF9DC54CFEFE2829A4" Name="qt_cs.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9E540F0D32B5F2DF9DC54CFEFE2829A4" />
+                                </Component>
+                                <Component Id="cmpD632B275CA5551C914A65F98681A8897" Guid="{4D64211E-7EA5-5B10-86A2-DC22970DA8EB}" Win64="yes">
+                                    <File Id="fil4D4A252884FA55E8BD9DA983B53C036A" Name="qt_da.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil4D4A252884FA55E8BD9DA983B53C036A" />
+                                </Component>
+                                <Component Id="cmpFBF652D665972CC64274DA472AC45F07" Guid="{FE837DD6-2F92-5F3D-B759-C30C404EAAF4}" Win64="yes">
+                                    <File Id="fil807285FED85DC34AD33E8400C8674D92" Name="qt_de.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil807285FED85DC34AD33E8400C8674D92" />
+                                </Component>
+                                <Component Id="cmpA57BE96B7960FDEFC39CA34C1E956B79" Guid="{E1CEF53F-C35E-5C6D-B3CB-384EE8F56686}" Win64="yes">
+                                    <File Id="filA216D5B2BA88E690B2BCAFEFBA25F6BD" Name="qt_en.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filA216D5B2BA88E690B2BCAFEFBA25F6BD" />
+                                </Component>
+                                <Component Id="cmp4075F72AE2F240BD300C55BE4CC12548" Guid="{BD452816-0D2F-5EDD-AE1A-5E5314D8444E}" Win64="yes">
+                                    <File Id="fil97309DFE9383EED72947214DF3C440F2" Name="qt_es.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil97309DFE9383EED72947214DF3C440F2" />
+                                </Component>
+                                <Component Id="cmp7DA890B4877524F560DFD711DF32E222" Guid="{10E7D69C-830A-5B72-A737-04BE518ECFE8}" Win64="yes">
+                                    <File Id="filE928129AEDDA6D77A6493CDEF91A9EA0" Name="qt_fa.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filE928129AEDDA6D77A6493CDEF91A9EA0" />
+                                </Component>
+                                <Component Id="cmp559A243208E8BE58D7A7C2DE259A0183" Guid="{3E47B9E7-E837-5F4F-8EF3-B6C257954850}" Win64="yes">
+                                    <File Id="filAD3DF14F0F5BE611A79FB77C61BC0381" Name="qt_fi.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filAD3DF14F0F5BE611A79FB77C61BC0381" />
+                                </Component>
+                                <Component Id="cmp01C54DB1DFF35A3C1AE0B90014867828" Guid="{29CD4E1B-6613-5FDD-979B-450D750AF8B8}" Win64="yes">
+                                    <File Id="filFD69C301C99317C9C8F6732F34D098F0" Name="qt_fr.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filFD69C301C99317C9C8F6732F34D098F0" />
+                                </Component>
+                                <Component Id="cmp9E3AC66C57697CDA85F439B8F8BC14A1" Guid="{7553779A-AD70-5F1B-8091-65F8201C71D0}" Win64="yes">
+                                    <File Id="fil49ED5AF7B9CABD699FED441E36BF28BF" Name="qt_gd.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil49ED5AF7B9CABD699FED441E36BF28BF" />
+                                </Component>
+                                <Component Id="cmpD42AD924FC3E569533835041CA815FF6" Guid="{EF5A6B98-6F57-5C4F-A8C7-CC2E01C63E1D}" Win64="yes">
+                                    <File Id="fil4A99415ED05774EB9E4747727A3C397A" Name="qt_gl.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil4A99415ED05774EB9E4747727A3C397A" />
+                                </Component>
+                                <Component Id="cmp2FBFC7F5B20B7EC1BD8991F220E39178" Guid="{56449C05-B02D-5543-A83A-A229B7BAE75E}" Win64="yes">
+                                    <File Id="filD263D7DE404C4EE178E3995959720175" Name="qt_he.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD263D7DE404C4EE178E3995959720175" />
+                                </Component>
+                                <Component Id="cmpBBD39322C767DA500580685CD0EC6B3F" Guid="{F08D26F3-01F1-5AAB-8A22-B92C394D46B1}" Win64="yes">
+                                    <File Id="filA683E0C9F1BD6A6FFFD430FE6CD6BF62" Name="qt_help_ar.qm" KeyPath="yes" ShortName="p5dcde0r.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filA683E0C9F1BD6A6FFFD430FE6CD6BF62" />
+                                </Component>
+                                <Component Id="cmp570BA48E50366BC1332AD2331861A16D" Guid="{75D56C2C-7A98-55C5-ADC6-F94343F42AD9}" Win64="yes">
+                                    <File Id="filB632BA9AD2B7C8C9D9DB882A915BAD87" Name="qt_help_bg.qm" KeyPath="yes" ShortName="hlaglomc.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filB632BA9AD2B7C8C9D9DB882A915BAD87" />
+                                </Component>
+                                <Component Id="cmp2BB1BD22522B2D735A2A08D70784F170" Guid="{521D97F3-711B-5E5C-8FD9-8892876D958D}" Win64="yes">
+                                    <File Id="filA297D8DB8AE773C121BC1F79F4353340" Name="qt_help_ca.qm" KeyPath="yes" ShortName="f6_87_dg.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filA297D8DB8AE773C121BC1F79F4353340" />
+                                </Component>
+                                <Component Id="cmp3F175CD941F02D09CEC838620434149B" Guid="{29209840-DF47-5DE4-8EF8-55BE8681FD2C}" Win64="yes">
+                                    <File Id="fil7321CBCEE6BBE3F73FFA9509437164C8" Name="qt_help_cs.qm" KeyPath="yes" ShortName="l0u-hbbr.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil7321CBCEE6BBE3F73FFA9509437164C8" />
+                                </Component>
+                                <Component Id="cmpCFBB2F88A0766F087EA84782072A6154" Guid="{6797C6FC-BB81-5EE6-AF1C-20BEB0F76E8F}" Win64="yes">
+                                    <File Id="fil2F9E060E6E9A085D5B229F637FA403C0" Name="qt_help_da.qm" KeyPath="yes" ShortName="ckbn5u-x.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2F9E060E6E9A085D5B229F637FA403C0" />
+                                </Component>
+                                <Component Id="cmpFD310D2638ECF0B079F24AE6D6905151" Guid="{BC9FE768-C86C-56F7-9CFE-B3799184AD92}" Win64="yes">
+                                    <File Id="fil17AE4FF1023179BB15FCD9C700EC6E82" Name="qt_help_de.qm" KeyPath="yes" ShortName="vr7khgy5.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil17AE4FF1023179BB15FCD9C700EC6E82" />
+                                </Component>
+                                <Component Id="cmp3FBF1801CD08020A8FFB5CA25ABD10E8" Guid="{D0477936-D93A-5156-9A3B-41D334DB77E0}" Win64="yes">
+                                    <File Id="fil20F5BB188BE023A87D00785FED119147" Name="qt_help_en.qm" KeyPath="yes" ShortName="npwe91wl.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil20F5BB188BE023A87D00785FED119147" />
+                                </Component>
+                                <Component Id="cmp4B5FA5092AF135CB782122983ADC1D2B" Guid="{54A803AE-6B57-55B8-8E78-A3DA214BBFFD}" Win64="yes">
+                                    <File Id="fil7092234B580DDDC8363DD82B559E74D3" Name="qt_help_es.qm" KeyPath="yes" ShortName="v-35obxm.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil7092234B580DDDC8363DD82B559E74D3" />
+                                </Component>
+                                <Component Id="cmp85AC0D4354CFD20ABBA7A0C6CAA258A9" Guid="{6DBCA1E6-8420-5832-9D8A-562E6A421CFB}" Win64="yes">
+                                    <File Id="fil525CF1AB5DE37725CB8B53F1867F2099" Name="qt_help_fr.qm" KeyPath="yes" ShortName="xyukoc68.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil525CF1AB5DE37725CB8B53F1867F2099" />
+                                </Component>
+                                <Component Id="cmpB19F7944105CA409B888D61BCCB56C3D" Guid="{D00FB8AA-1E86-5C99-A2E8-0A2334F875AA}" Win64="yes">
+                                    <File Id="filEA59E0C222BE7AA416E4EF5F819998AF" Name="qt_help_gl.qm" KeyPath="yes" ShortName="koklwnqt.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filEA59E0C222BE7AA416E4EF5F819998AF" />
+                                </Component>
+                                <Component Id="cmp5B54F4206FFA1E4297AB525B0E656A6D" Guid="{2EE1A792-686B-58F8-A677-6F32BFBD3C92}" Win64="yes">
+                                    <File Id="filB2BFC3882BC438F191E1C762DF1E4A48" Name="qt_help_hr.qm" KeyPath="yes" ShortName="ikauw4tp.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filB2BFC3882BC438F191E1C762DF1E4A48" />
+                                </Component>
+                                <Component Id="cmp969DA569FA3AB4C0B12B81080299C296" Guid="{880C0CD8-9E47-533F-813F-CB16FF947124}" Win64="yes">
+                                    <File Id="filBFFE8D8440EA9ED1A16281C34702A613" Name="qt_help_hu.qm" KeyPath="yes" ShortName="2ja8mq3e.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filBFFE8D8440EA9ED1A16281C34702A613" />
+                                </Component>
+                                <Component Id="cmp1E197FD5F2A45319C6958490F0D740D8" Guid="{ADA4E320-7BA6-5989-8D1A-806908BC606B}" Win64="yes">
+                                    <File Id="fil3B12E48C57809968C889F0AC75AAFE5F" Name="qt_help_it.qm" KeyPath="yes" ShortName="kzbobx3t.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil3B12E48C57809968C889F0AC75AAFE5F" />
+                                </Component>
+                                <Component Id="cmpB843235D32F6916BAAF9E975D77E3E7C" Guid="{64DBD8BC-3544-5BE7-9E9B-19F10E833CC1}" Win64="yes">
+                                    <File Id="fil2CBAA091AED5AD4AFCD5F88D9E3E45F4" Name="qt_help_ja.qm" KeyPath="yes" ShortName="9h7w-r6s.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2CBAA091AED5AD4AFCD5F88D9E3E45F4" />
+                                </Component>
+                                <Component Id="cmp7D0845D85457DCEE963EC9467A350EB7" Guid="{50523125-E29B-55B0-AB20-0800BE80CEA2}" Win64="yes">
+                                    <File Id="filFB6A0BC7EAA6BEE7A3E59D2F9FB388BE" Name="qt_help_ka.qm" KeyPath="yes" ShortName="0g04r-gm.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filFB6A0BC7EAA6BEE7A3E59D2F9FB388BE" />
+                                </Component>
+                                <Component Id="cmpD5D35A05EA028EF37AB38434F74D4A3C" Guid="{A61B4E01-682C-5CE0-A11E-7765A6C0C12E}" Win64="yes">
+                                    <File Id="fil3E71DDB2F42F542E67D804A0A126065C" Name="qt_help_kk.qm" KeyPath="yes" ShortName="bwctaa-9.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil3E71DDB2F42F542E67D804A0A126065C" />
+                                </Component>
+                                <Component Id="cmpE22B495DD8828ED517DEB5D7D231461C" Guid="{93A7D4E4-7725-50D6-A81E-0FA51069DD02}" Win64="yes">
+                                    <File Id="fil63BB1B605362184F07F149C4EFE70868" Name="qt_help_ko.qm" KeyPath="yes" ShortName="ddy8oynk.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil63BB1B605362184F07F149C4EFE70868" />
+                                </Component>
+                                <Component Id="cmpBE29EC68116F474EC9C5FED014381BC9" Guid="{6F756968-5B61-5FF9-B196-A5FB6A47648C}" Win64="yes">
+                                    <File Id="filED945E8E0FD2F01AC8CE1914376EA660" Name="qt_help_nl.qm" KeyPath="yes" ShortName="wpwu-yj0.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filED945E8E0FD2F01AC8CE1914376EA660" />
+                                </Component>
+                                <Component Id="cmpC79D0FC515FA91C82C1193AEB25573FE" Guid="{5F868656-9A7A-523C-9446-CBC1B5AB1256}" Win64="yes">
+                                    <File Id="filF9AF09DD2A9C64192E727F3D8331630C" Name="qt_help_nn.qm" KeyPath="yes" ShortName="gtgjb61j.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filF9AF09DD2A9C64192E727F3D8331630C" />
+                                </Component>
+                                <Component Id="cmp2CD0AF277AC83809A07F8501367148CF" Guid="{15941A4D-A7F1-59D2-BDB5-D14767503EF7}" Win64="yes">
+                                    <File Id="fil9CC5DCD76CE7B33833CA0D04ADC6D33C" Name="qt_help_pl.qm" KeyPath="yes" ShortName="ipgymvs3.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9CC5DCD76CE7B33833CA0D04ADC6D33C" />
+                                </Component>
+                                <Component Id="cmp8C684A1B876B4C6A9FA9A965F133EF6F" Guid="{8BE3D564-E43C-5B95-9FA1-C883707ADC50}" Win64="yes">
+                                    <File Id="fil773E839DFA71DA3D4E99055DCDA3772F" Name="qt_help_pt_BR.qm" KeyPath="yes" ShortName="9eex5yb4.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil773E839DFA71DA3D4E99055DCDA3772F" />
+                                </Component>
+                                <Component Id="cmpFEB1EF03C2306E6FB1B53702AF195025" Guid="{01B7F798-0533-56BC-9B2B-01162722DCC9}" Win64="yes">
+                                    <File Id="fil9E66494A1EF662618CE92C254FCAB759" Name="qt_help_ru.qm" KeyPath="yes" ShortName="y4fjdyxb.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9E66494A1EF662618CE92C254FCAB759" />
+                                </Component>
+                                <Component Id="cmp08D36AFC767A6A73C535ECCFA91632D5" Guid="{20C898A2-558D-5AD8-8789-7FBD19C0A892}" Win64="yes">
+                                    <File Id="fil9D4D844B92B6452B856A81000872983B" Name="qt_help_sk.qm" KeyPath="yes" ShortName="ufztzlch.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9D4D844B92B6452B856A81000872983B" />
+                                </Component>
+                                <Component Id="cmp68AF7B5C9D7FCE30FB28CA36272D6445" Guid="{9827C612-76A2-5A67-830F-941EF439B61A}" Win64="yes">
+                                    <File Id="fil6E27980855A0A3D395AB813D58ADA5AF" Name="qt_help_sl.qm" KeyPath="yes" ShortName="qsjtqo9e.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil6E27980855A0A3D395AB813D58ADA5AF" />
+                                </Component>
+                                <Component Id="cmpD836E34F6B912DA17FD766D5887A4BF7" Guid="{9A71EDBC-2C80-5621-8B8F-2708BAA2AAE5}" Win64="yes">
+                                    <File Id="fil88695F5CF6B4988548AE05B96485E690" Name="qt_help_sv.qm" KeyPath="yes" ShortName="r8vdncru.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil88695F5CF6B4988548AE05B96485E690" />
+                                </Component>
+                                <Component Id="cmpE946567F311BF4F1B3217F99AA24D09B" Guid="{6B756F24-98EA-54ED-90FA-D6A6D6386012}" Win64="yes">
+                                    <File Id="fil28A6539669668745781A9C0E613155C1" Name="qt_help_tr.qm" KeyPath="yes" ShortName="9hqf87on.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil28A6539669668745781A9C0E613155C1" />
+                                </Component>
+                                <Component Id="cmpDB6FD8DB1744FA9B76B77FBC6CEEC0EA" Guid="{11C3C742-EC07-5101-9E3D-ACFFFDA85333}" Win64="yes">
+                                    <File Id="filDA4FB031ADA7FEEA85AC836DDEFB80A7" Name="qt_help_uk.qm" KeyPath="yes" ShortName="g1pqweyd.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filDA4FB031ADA7FEEA85AC836DDEFB80A7" />
+                                </Component>
+                                <Component Id="cmp64104E8AC7B28CD6F769833EF68EF0F9" Guid="{416ABE47-7088-5832-A429-28F0D3829106}" Win64="yes">
+                                    <File Id="fil1F77101D6D3615469111E37FD3DE147B" Name="qt_help_zh_CN.qm" KeyPath="yes" ShortName="btm3y140.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil1F77101D6D3615469111E37FD3DE147B" />
+                                </Component>
+                                <Component Id="cmp645BD6B4EFFF810FFA6F25E28012F6C6" Guid="{F2A9E0CC-2DBB-56EA-9F1F-FC341604C028}" Win64="yes">
+                                    <File Id="fil15DDA66FD81EABFD851436B597458158" Name="qt_help_zh_TW.qm" KeyPath="yes" ShortName="vfs3m_85.qm" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil15DDA66FD81EABFD851436B597458158" />
+                                </Component>
+                                <Component Id="cmp424DF80D0551621D6801B60037BE4137" Guid="{3EE427E2-B137-5731-82AF-DCCF8C316C9F}" Win64="yes">
+                                    <File Id="fil8D12B66E896B3B2888295F779650C50E" Name="qt_hr.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil8D12B66E896B3B2888295F779650C50E" />
+                                </Component>
+                                <Component Id="cmp1CE1F9143C1B5D5E952E2B651616E44D" Guid="{98F5D519-7494-56D8-9E3B-CF524C00D83C}" Win64="yes">
+                                    <File Id="fil06EA8FDEDA867DAE72707A4E749A4B5E" Name="qt_hu.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil06EA8FDEDA867DAE72707A4E749A4B5E" />
+                                </Component>
+                                <Component Id="cmpD40D1179FCF96A5F4D24EEB4D441704B" Guid="{0C8C9FB1-2259-53E5-B7D5-6C00A390B3B6}" Win64="yes">
+                                    <File Id="fil8E4CA7E2F354BEA6E5B9A0D8C8BF53A5" Name="qt_it.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil8E4CA7E2F354BEA6E5B9A0D8C8BF53A5" />
+                                </Component>
+                                <Component Id="cmp34790E4EE50E7E3CB1CB91E517F970AC" Guid="{10D3172A-031E-5A99-801F-B907A2C267DB}" Win64="yes">
+                                    <File Id="fil0AD8C2F2C0B387E9552AF9355CAEA174" Name="qt_ja.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil0AD8C2F2C0B387E9552AF9355CAEA174" />
+                                </Component>
+                                <Component Id="cmp7ED7F5C4AC7A8F37272D5412EC99E716" Guid="{62A24B3E-DA4F-51DC-86C7-003C2BDF2BC9}" Win64="yes">
+                                    <File Id="fil04B81ED70DF2659A315BD63B22BA7676" Name="qt_ka.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil04B81ED70DF2659A315BD63B22BA7676" />
+                                </Component>
+                                <Component Id="cmpFAA7B6C9A36EB94316E8750F3F4357CC" Guid="{8508D61A-08E0-54B1-A33C-F1B1D331E676}" Win64="yes">
+                                    <File Id="fil44ECCE153559AA1DB88D6509603AD33E" Name="qt_kk.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil44ECCE153559AA1DB88D6509603AD33E" />
+                                </Component>
+                                <Component Id="cmp0C8DEC239149495618B68B3658CC815B" Guid="{657D766B-454A-5734-B058-1481D20D3A6E}" Win64="yes">
+                                    <File Id="fil096F277ADCB51FC48CBA04E068BD6064" Name="qt_ko.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil096F277ADCB51FC48CBA04E068BD6064" />
+                                </Component>
+                                <Component Id="cmpADEE8863CA7F4C53A8BADA00C9854F0E" Guid="{E5917C37-E2FD-5D26-A135-85A52C25B9B5}" Win64="yes">
+                                    <File Id="filD35FC44049E7EE305A4CB383EC465F14" Name="qt_lg.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD35FC44049E7EE305A4CB383EC465F14" />
+                                </Component>
+                                <Component Id="cmp90F5989BDDDCB7A66F6D4B2C01C2BF14" Guid="{0CD8873E-2547-5375-813D-F910C169BA77}" Win64="yes">
+                                    <File Id="filAEFC876B948A590A756FA1F5ED4DB607" Name="qt_lt.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filAEFC876B948A590A756FA1F5ED4DB607" />
+                                </Component>
+                                <Component Id="cmpCFEEBC3BFEE8A7D15B84D11EF7DBB7C4" Guid="{62A4B268-0F46-5111-A820-92DD6166A73D}" Win64="yes">
+                                    <File Id="fil10D2DC9904882B2A9955A9C9342FC26C" Name="qt_lv.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil10D2DC9904882B2A9955A9C9342FC26C" />
+                                </Component>
+                                <Component Id="cmpD378FCA16A9A989E582107D219EF5E50" Guid="{D790248E-8CEA-578A-898A-4CCA9970964B}" Win64="yes">
+                                    <File Id="filD596FC7B84E901BDA49172ED7A64CF1A" Name="qt_nl.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD596FC7B84E901BDA49172ED7A64CF1A" />
+                                </Component>
+                                <Component Id="cmpCD060D344173864575F1B2FEBED62817" Guid="{0EDD861E-4BED-5D37-9CC1-D17BF9738F13}" Win64="yes">
+                                    <File Id="fil5F287B0767A8818FA14071AF2CDF2AC8" Name="qt_nn.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil5F287B0767A8818FA14071AF2CDF2AC8" />
+                                </Component>
+                                <Component Id="cmp4F804F8519E7906BCB8B0B6A115F0308" Guid="{A4F1C681-3F3A-5A39-8CF3-AB237F19831C}" Win64="yes">
+                                    <File Id="fil078C544DEDA927370F966BC7120F9595" Name="qt_pl.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil078C544DEDA927370F966BC7120F9595" />
+                                </Component>
+                                <Component Id="cmp1EFD6A6C4F785916C8A44D374A72BE15" Guid="{60DB3C0A-C7E4-5E67-A7B2-254C184F31AA}" Win64="yes">
+                                    <File Id="fil8397D691F20F0E0B57DFEE1FB290180D" Name="qt_pt_BR.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil8397D691F20F0E0B57DFEE1FB290180D" />
+                                </Component>
+                                <Component Id="cmpC837A26E36D6903D9F9E4B5B8FCE5BB1" Guid="{3891D645-2266-5311-86BD-806EDCE477B0}" Win64="yes">
+                                    <File Id="filEE28E77F57E83A0F71F2EF078AD7967C" Name="qt_pt_PT.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filEE28E77F57E83A0F71F2EF078AD7967C" />
+                                </Component>
+                                <Component Id="cmpA370F53294A434CC4A222814223FB0A3" Guid="{E9F9C441-795C-5D30-BBF8-9723D5F9540B}" Win64="yes">
+                                    <File Id="filD2483021AA6F8B7691875598C91881DC" Name="qt_ru.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD2483021AA6F8B7691875598C91881DC" />
+                                </Component>
+                                <Component Id="cmp29D84E388473B39CDED257B09E18FB6F" Guid="{5AC2E138-02A9-58D7-826A-97E6053E8E03}" Win64="yes">
+                                    <File Id="fil285922EA65EB0275B48D02DB54947789" Name="qt_sk.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil285922EA65EB0275B48D02DB54947789" />
+                                </Component>
+                                <Component Id="cmpE41D9712B7C03DD5A9A2720D0132DB50" Guid="{81835C3F-4229-5B2C-9B6A-ADB00757EEC2}" Win64="yes">
+                                    <File Id="fil43FA5209A5CBB068F0AC8098923BC42A" Name="qt_sl.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil43FA5209A5CBB068F0AC8098923BC42A" />
+                                </Component>
+                                <Component Id="cmp88020DD949F23C28A5529A6993136D26" Guid="{4396790B-BBCB-5C7E-913C-9E248BA79793}" Win64="yes">
+                                    <File Id="fil478777BC5DB9BF3C5C3B47663B9D1A94" Name="qt_sv.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil478777BC5DB9BF3C5C3B47663B9D1A94" />
+                                </Component>
+                                <Component Id="cmpC7EBDE3873C7C60457B65FB6C0B5DF84" Guid="{F6A76511-F9EA-5479-91A7-D3222E75284E}" Win64="yes">
+                                    <File Id="fil19056B2B69AC0A247E96CA4AB8ACF5D4" Name="qt_tr.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil19056B2B69AC0A247E96CA4AB8ACF5D4" />
+                                </Component>
+                                <Component Id="cmpD944F671962528F26566E70BCBABF82C" Guid="{DA84D80D-B948-524D-A601-A2EC350D2C11}" Win64="yes">
+                                    <File Id="filF7B3BB61C3224E0E9E7B7D77E10C65EB" Name="qt_uk.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filF7B3BB61C3224E0E9E7B7D77E10C65EB" />
+                                </Component>
+                                <Component Id="cmpA50B340212DA879179AEAC9024C4A4CE" Guid="{0DDC267A-866A-5D90-8674-C9B4E74627BE}" Win64="yes">
+                                    <File Id="fil079DDB56297E611A45425FA1D74D7A69" Name="qt_zh_CN.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil079DDB56297E611A45425FA1D74D7A69" />
+                                </Component>
+                                <Component Id="cmp5D63F2E0E2134D443839C6D1DB7942E5" Guid="{E06304FA-212F-560A-962A-E385A57D93F2}" Win64="yes">
+                                    <File Id="fil0DE7488F34792DE837C37A7C7FD9DA0B" Name="qt_zh_TW.qm" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil0DE7488F34792DE837C37A7C7FD9DA0B" />
+                                </Component>
+                            </Directory>
+                            <Directory Id="dir5EB427D48CCADC721230AE2C7FA0C408" Name="plugins">
+                                <Directory Id="dir82E7332B64C899730B1E396ABF8F8AF3" Name="generic">
+                                    <Component Id="cmpC6FF7AC0F4A979D63CEF41F03C2DDEE7" Guid="{E12AC010-D7D4-53B7-87F3-364E2EE51FBC}" Win64="yes">
+                                        <File Id="fil8B35215EA1C622B2F466AA74F832B643" Name="qtuiotouchplugin.dll" KeyPath="yes" ShortName="dngnmww8.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil8B35215EA1C622B2F466AA74F832B643" />
+                                    </Component>
+                                </Directory>
+                                <Directory Id="dir81B1E08C6C1FF374675F9F3EA963D206" Name="iconengines" ShortName="ovgjfwd4">
+                                    <Component Id="cmpD573FC9A481DB8DEB3A1F731530B750D" Guid="{E39CAFF4-15D7-54A6-8725-FC6C9EB71101}" Win64="yes">
+                                        <File Id="fil96C6D1DB25A3AA8609FF308CE776C984" Name="qsvgicon.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil96C6D1DB25A3AA8609FF308CE776C984" />
+                                    </Component>
+                                </Directory>
+                                <Directory Id="dir73FEE8903B3BA3774B68F9C287154290" Name="imageformats" ShortName="xjfre-hr">
+                                    <Component Id="cmp37E53F41563D6F8A3E93DC4F74EFC740" Guid="{3FFF38F7-7EA1-5176-897A-68F4DA21A56E}" Win64="yes">
+                                        <File Id="filBE8E042FCF58B7D7BE105B8ACFDF4C2F" Name="qgif.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filBE8E042FCF58B7D7BE105B8ACFDF4C2F" />
+                                    </Component>
+                                    <Component Id="cmp02B3E014810AF0A0CA3BDC67A9F26CF8" Guid="{138E4D41-83AC-5447-B1EF-AE9A82A9E0B1}" Win64="yes">
+                                        <File Id="fil0D034A04746AD0F8E7096DD76CE3E498" Name="qicns.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil0D034A04746AD0F8E7096DD76CE3E498" />
+                                    </Component>
+                                    <Component Id="cmpDD92469D856F1DA841E5A0BFB715850B" Guid="{7D0BCACB-D53C-5FBA-9C06-25383EB78BFC}" Win64="yes">
+                                        <File Id="filF2A57D87FE07991738E9B985DD1DC394" Name="qico.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filF2A57D87FE07991738E9B985DD1DC394" />
+                                    </Component>
+                                    <Component Id="cmp08A141264E5B02B3438375CAF5D9CE70" Guid="{F637ED82-3C20-55D9-8EC4-B681745B4B5F}" Win64="yes">
+                                        <File Id="fil2C4D5394EB11D2951D05CC73EBFA637A" Name="qjpeg.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil2C4D5394EB11D2951D05CC73EBFA637A" />
+                                    </Component>
+                                    <Component Id="cmp0CDB6EB539AA63CB6F68928AABB03826" Guid="{AF048393-EC1A-580E-B5C2-8F9CB41553AA}" Win64="yes">
+                                        <File Id="fil87221949F1F3B3B45A2A7851D35777F7" Name="qpdf.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil87221949F1F3B3B45A2A7851D35777F7" />
+                                    </Component>
+                                    <Component Id="cmp346DAD5CBEF7745656FB4B7FDD36D208" Guid="{F18A8765-8111-55A4-9045-7A5E48EA111F}" Win64="yes">
+                                        <File Id="fil67B4671B294D50A5DAC6ECBFE1D88B81" Name="qsvg.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil67B4671B294D50A5DAC6ECBFE1D88B81" />
+                                    </Component>
+                                    <Component Id="cmp399958693C421F31287F64F82AF67E23" Guid="{981420BC-5866-5539-8487-D521A6033946}" Win64="yes">
+                                        <File Id="filD1F1CD2AAD539F36069ADC278C4D3577" Name="qtga.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filD1F1CD2AAD539F36069ADC278C4D3577" />
+                                    </Component>
+                                    <Component Id="cmpD625695C1F3C9D6BEA314ABC3D306CEC" Guid="{EC1F090E-4F58-5917-8814-60FBA89FB09C}" Win64="yes">
+                                        <File Id="filBBEC2B1C0A9B9A414EC7CC581B9E1BA6" Name="qtiff.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filBBEC2B1C0A9B9A414EC7CC581B9E1BA6" />
+                                    </Component>
+                                    <Component Id="cmp47A883863D022734221DBC9132428F74" Guid="{24D65568-D7EF-5957-BF22-1308637E160B}" Win64="yes">
+                                        <File Id="fil8DE14CE28124E48805055271F0977A07" Name="qwbmp.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil8DE14CE28124E48805055271F0977A07" />
+                                    </Component>
+                                    <Component Id="cmp963624427A0EBE71700CEE44ADBFF71B" Guid="{CD214906-55C8-5FD6-A76B-9ECDDC9A5889}" Win64="yes">
+                                        <File Id="fil0C1BB365A643D84B9BBFD68CF3EF39D1" Name="qwebp.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil0C1BB365A643D84B9BBFD68CF3EF39D1" />
+                                    </Component>
+                                </Directory>
+                                <Directory Id="dir6B7A0108BDF1320BD87A1E13F964009A" Name="networkinformation" ShortName="gtamw1wj">
+                                    <Component Id="cmp619E76D32A2CEBC13D6690A52595A9B1" Guid="{6D608B31-8CA0-5D81-8F50-3AB6E2567CB0}" Win64="yes">
+                                        <File Id="fil7F38CC5CF419E5BCBC7234FD4157C137" Name="qnetworklistmanager.dll" KeyPath="yes" ShortName="muxkn6fi.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil7F38CC5CF419E5BCBC7234FD4157C137" />
+                                    </Component>
+                                </Directory>
+                                <Directory Id="dirCDEADB73687660687148963AF8049154" Name="platforminputcontexts" ShortName="f5kv40to">
+                                    <Component Id="cmp2E3F8708901E2FE8B667EA18CC028072" Guid="{BD39E320-1F07-53B6-BA84-CC5397676136}" Win64="yes">
+                                        <File Id="fil54A1CE2D65AAF43912E06613B32BF3FE" Name="qtvirtualkeyboardplugin.dll" KeyPath="yes" ShortName="krbd0dza.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil54A1CE2D65AAF43912E06613B32BF3FE" />
+                                    </Component>
+                                </Directory>
+                                <Directory Id="dir422A28CF1C143753B498DF86A69BCA42" Name="platforms" ShortName="glljd5wt">
+                                    <Component Id="cmpA1CE5FDD2EB1C965D5CDEF9D1C7CE8AB" Guid="{D725FECD-B9A9-5D27-836F-696D5825FD5A}" Win64="yes">
+                                        <File Id="filBDB36675DB0B122C456969F8B84B14F0" Name="qdirect2d.dll" KeyPath="yes" ShortName="cgcwmrxg.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filBDB36675DB0B122C456969F8B84B14F0" />
+                                    </Component>
+                                    <Component Id="cmpAF2539B65FC18CC4EDEA16028ADE66B6" Guid="{32A79394-FF5C-5219-A190-4E4E71A04F2E}" Win64="yes">
+                                        <File Id="filA73842CBC105E1BC7A9C26B4A83E13DE" Name="qminimal.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filA73842CBC105E1BC7A9C26B4A83E13DE" />
+                                    </Component>
+                                    <Component Id="cmp12520225DA1EB6235AB83A310343EF56" Guid="{1DC93B1B-C375-5645-965D-38920E45D08A}" Win64="yes">
+                                        <File Id="filB56010F968EBA823F4E867BF1CF0F7D8" Name="qoffscreen.dll" KeyPath="yes" ShortName="fgaml4co.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filB56010F968EBA823F4E867BF1CF0F7D8" />
+                                    </Component>
+                                    <Component Id="cmp864E64541971B90081FD80B013C20DBD" Guid="{D0DF6272-2CBD-52F7-B700-A71972287EF3}" Win64="yes">
+                                        <File Id="fil721C7E683A1B18686485F94560B3751B" Name="qwindows.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil721C7E683A1B18686485F94560B3751B" />
+                                    </Component>
+                                </Directory>
+                                <Directory Id="dir24FBA3611AAB4528D20E7A607A30093D" Name="styles">
+                                    <Component Id="cmpADC612E040779DAD2C626CE682AF030F" Guid="{7B4E9BE2-A224-500D-8E0B-8D23FD132E5B}" Win64="yes">
+                                        <File Id="fil72310C298837BD18A37B6FEF2326DE1A" Name="qmodernwindowsstyle.dll" KeyPath="yes" ShortName="b_5xvkgs.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil72310C298837BD18A37B6FEF2326DE1A" />
+                                    </Component>
+                                </Directory>
+                                <Directory Id="dir5E0BEAA6CFD26CD424EF530CBFB5768C" Name="tls">
+                                    <Component Id="cmp21078B00D0400A3885CEC07EC1C3231D" Guid="{586861C3-770E-5351-A542-16C9A3BBFD94}" Win64="yes">
+                                        <File Id="filC0379018FBC532D73381DC39F3F7A020" Name="qcertonlybackend.dll" KeyPath="yes" ShortName="rvcjkjwg.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filC0379018FBC532D73381DC39F3F7A020" />
+                                    </Component>
+                                    <Component Id="cmpF659B3EB438D77144899B37D2F76E16E" Guid="{7135A30B-A025-526D-9CF4-8F2439FE46AE}" Win64="yes">
+                                        <File Id="filEBD816DD90673CD19094CCDC50A2118D" Name="qopensslbackend.dll" KeyPath="yes" ShortName="hn1wru10.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filEBD816DD90673CD19094CCDC50A2118D" />
+                                    </Component>
+                                    <Component Id="cmp2EB9945141C1F37F96840D9497720264" Guid="{5AE58664-B6DC-5D2A-B73E-87738979F58B}" Win64="yes">
+                                        <File Id="fil1BF42E60EC52EC684F9F6CB2BB00D281" Name="qschannelbackend.dll" KeyPath="yes" ShortName="ov8uvsqy.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil1BF42E60EC52EC684F9F6CB2BB00D281" />
+                                    </Component>
+                                </Directory>
+                            </Directory>
+                        </Directory>
+                        <Directory Id="dirB8F9A988E78BD9D92EE60D52EB8F02D3" Name="shiboken6" ShortName="s11ovgsf">
+                            <Component Id="cmpF142AC4350C81D919CB65E30911AA37D" Guid="{89D22E92-5682-5DC9-8B81-A97523D61DFA}" Win64="yes">
+                                <File Id="fil72BB42F42C31CA5DC72778F6FB67B178" Name="MSVCP140.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil72BB42F42C31CA5DC72778F6FB67B178" />
+                            </Component>
+                            <Component Id="cmp5971D0DC101E6B5AB818F4489F62EF19" Guid="{D14264F7-0722-51E5-BB22-81EFAC211C35}" Win64="yes">
+                                <File Id="fil9619EBEA748421B912D94A522B04CA73" Name="Shiboken.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9619EBEA748421B912D94A522B04CA73" />
+                            </Component>
+                            <Component Id="cmpF1C4DA475588048E62297B3E1A97B4DE" Guid="{DFC08B64-B688-5E38-96DC-17B7CBE6E6FB}" Win64="yes">
+                                <File Id="filCCEF3CC671C3E37624C4AB02A63CC2D5" Name="shiboken6.abi3.dll" KeyPath="yes" ShortName="5fkkz3kg.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filCCEF3CC671C3E37624C4AB02A63CC2D5" />
+                            </Component>
+                            <Component Id="cmpC2A4C37C6AB104EBDD9A86D15678CA42" Guid="{72658C80-DD74-55BE-9887-ABEECE3C0329}" Win64="yes">
+                                <File Id="fil3978139B582A07BA79A7C550DCF6B7A1" Name="VCRUNTIME140.dll" KeyPath="yes" ShortName="1vdcamxe.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil3978139B582A07BA79A7C550DCF6B7A1" />
+                            </Component>
+                            <Component Id="cmp1BC5CBB53E98AEEAE926A7DE27F8102E" Guid="{F9F390D4-EA14-50CD-9BAA-F5532B26C9B8}" Win64="yes">
+                                <File Id="fil31D547BFD36A48D2B84F04297A5F329D" Name="VCRUNTIME140_1.dll" KeyPath="yes" ShortName="mvylfr49.dll" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil31D547BFD36A48D2B84F04297A5F329D" />
+                            </Component>
+                        </Directory>
+                        <Directory Id="dirAF28E45C9F4CF8224461DB427CAACEF9" Name="wcwidth">
+                            <Component Id="cmp11323B4F37019A1BB9A678AC525ABD2F" Guid="{91FCDCC5-6F8E-562F-A982-025A9083D50A}" Win64="yes">
+                                <File Id="fil21068AAA06F68B1CFC58B1D0145B26D0" Name="py.typed" KeyPath="yes" ShortName="ztoiq06q.typ" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil21068AAA06F68B1CFC58B1D0145B26D0" />
+                            </Component>
+                            <Component Id="cmp658EDBE45C05F5735E4FEDC67E74EB4C" Guid="{8D3B0845-3847-5C01-A958-2BA80D4A22B1}" Win64="yes">
+                                <File Id="fil9A25C5D4244B20CEC395D6358B2DB7E8" Name="_wcwidth_c.pyd" KeyPath="yes" ShortName="erfom80z.pyd" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil9A25C5D4244B20CEC395D6358B2DB7E8" />
+                            </Component>
+                            <Component Id="cmpB8969DA3E23F042963C576CABA509419" Guid="{E2B86FCF-2AEF-5226-B370-D6C6B506CD8B}" Win64="yes">
+                                <File Id="fil5C007DDBEDF3E7836DACE6A30D1BEE08" Name="_wcwidth_c.pyi" KeyPath="yes" ShortName="qd0eircz.pyi" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil5C007DDBEDF3E7836DACE6A30D1BEE08" />
+                            </Component>
+                        </Directory>
+                        <Directory Id="dir910F6EE30124D87E1D122F96E6391903" Name="winpty">
+                            <Component Id="cmp393887EBB6AAB4613424418EE3364890" Guid="{96DD249C-B1A0-5062-A139-B64A8C4CF1C0}" Win64="yes">
+                                <File Id="fil6A6A48EABA9BD8741390B621BFFD882C" Name="conpty.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil6A6A48EABA9BD8741390B621BFFD882C" />
+                            </Component>
+                            <Component Id="cmp56432159F0D50C785004BBDF40DEBC84" Guid="{AA018141-9AD7-5756-B3EB-734A37707537}" Win64="yes">
+                                <File Id="fil3E98535A97DA144CE468E2FEAF105F21" Name="winpty.dll" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil3E98535A97DA144CE468E2FEAF105F21" />
+                            </Component>
+                            <Component Id="cmp14841EF3B46681918B966024893211D4" Guid="{F0F8C2C9-CB08-54B0-B079-00DD92EE4436}" Win64="yes">
+                                <File Id="fil4CACF137A5EAF732996B1094388A4B30" Name="_winpty.cp314-win_amd64.pyd" KeyPath="yes" ShortName="wsvqqdhx.pyd" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil4CACF137A5EAF732996B1094388A4B30" />
+                            </Component>
+                        </Directory>
+                        <Directory Id="dir513B604151BCE9AF61D88361BCD352BE" Name="cryptography" ShortName="4glzwt0g">
+                            <Directory Id="dirC007A15756CF54B014CD1AD2C2E18518" Name="hazmat">
+                                <Directory Id="dir90CE0836C90BE08003272B05B78B63DD" Name="bindings">
+                                    <Component Id="cmp590401DA7F752205E01DE2D70E7FDA8E" Guid="{32A589FC-301B-57DB-9552-2AA96F9F68B0}" Win64="yes">
+                                        <File Id="fil5B20B4EDFE574B8A07C6B95509ADBAC0" Name="_rust.pyd" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\fil5B20B4EDFE574B8A07C6B95509ADBAC0" />
+                                    </Component>
+                                </Directory>
+                            </Directory>
+                        </Directory>
+                        <Directory Id="dir0B3C206066ECC7DCF4E11BF0DC82AC39" Name="pytermconnect" ShortName="jh-nwsel">
+                            <Directory Id="dir414E25712C2F49BE94A9AFC5421CB63F" Name="assets">
+                                <Component Id="cmp98EEC74F7468347282EAD27A0D6800DE" Guid="{A158B9AC-F36A-5DDE-8C61-25750B405455}" Win64="yes">
+                                    <File Id="filA17C136A63518DF5CD0E9ECF9879E71D" Name="logo.ico" KeyPath="yes" DiskId="1" Source="e:\Codes\pytermconnect\build\current-msi-extract\File\filA17C136A63518DF5CD0E9ECF9879E71D" />
+                                </Component>
+                            </Directory>
+                        </Directory>
+                    </Directory>
+                </Directory>
+            </Directory>
+            <Directory Id="ProgramMenuFolder">
+                <Directory Id="ApplicationProgramsFolder" Name="PyTermConnect" ShortName="hwciwqlh">
+                    <Component Id="StartMenuShortcut" Guid="{F9FFE5D1-B796-5FF6-BE34-C5979E6C7F4E}" Win64="yes">
+                        <RegistryValue Id="regD00447F0AD4A1FBBE94519D706F7387E" Root="HKCU" Key="Software\PyTermConnect" Name="installed" Value="1" Type="integer" KeyPath="yes" />
+                        <RemoveFolder Id="RemoveApplicationProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+                        <Shortcut Id="ApplicationStartMenuShortcut" Directory="ApplicationProgramsFolder" Name="PyTermConnect" ShortName="ku2ymj9s" Description="Ouvrir PyTermConnect" Icon="PyTermConnectIcon" IconIndex="0" WorkingDirectory="INSTALLFOLDER" Advertise="yes">
+                            <ShortcutProperty Id="scpA928DBE89B302EBC9C3D7CA666BC5A03" Key="System.AppUserModel.ID" Value="PyTermConnect" />
+                        </Shortcut>
+                    </Component>
+                </Directory>
+            </Directory>
+        </Directory>
+        <Feature Id="MainFeature" AllowAdvertise="no" Level="1" Title="PyTermConnect">
+            <ComponentRef Id="StartMenuShortcut" />
+            <ComponentRef Id="DesktopShortcut" />
+            <ComponentRef Id="cmp1CFE8BBD026BC00F82949C9C45F62263" />
+            <ComponentRef Id="cmp455AF36B357B399EF607E485351A1596" />
+            <ComponentRef Id="cmpA859A1703DE605928422106F6BD1BCC7" />
+            <ComponentRef Id="cmp80F7FD2083A0BBA95716B9904A95A993" />
+            <ComponentRef Id="cmpA1AFFF0164FCE4E5571BA56D085972C4" />
+            <ComponentRef Id="cmpC99BABFAB5C59375ECCAAFCFD7CAD0E6" />
+            <ComponentRef Id="cmp3AAF2C8807229530F4548434BF9302C4" />
+            <ComponentRef Id="cmp38CECB57B849C535B00D4C12DB4CC604" />
+            <ComponentRef Id="cmp4486BD655AF0B5A15AB7DF8BB6CA4155" />
+            <ComponentRef Id="cmp3DB5FFF40251AA9BA92AB617AA2F2AFA" />
+            <ComponentRef Id="cmp70F55DFA0C94A4A2301A9A3E09980C1D" />
+            <ComponentRef Id="cmpE5BADAF71D9DE3CA77F4E2E307652CDD" />
+            <ComponentRef Id="cmp739BF9E5C27195C27B62CC4E7EF17A94" />
+            <ComponentRef Id="cmp24ABAA76293BC90FF0D61CA9A1F909CD" />
+            <ComponentRef Id="cmp87489F8EB340A18B8400A74522DD8B70" />
+            <ComponentRef Id="cmp9D6747D4239DC49BEBA74809C95B2B11" />
+            <ComponentRef Id="cmp622DC09C5B17F344E4CF47334CF63273" />
+            <ComponentRef Id="cmp523DFB93B01248DCBFCECE6A37036FFE" />
+            <ComponentRef Id="cmpD83971BA26F0782E4C3C179A042DBFE2" />
+            <ComponentRef Id="cmpA3351AE109A08F8C97E810294C5277A3" />
+            <ComponentRef Id="cmpC8250A21DF73831900414DB8CC757976" />
+            <ComponentRef Id="cmpB444AFF7D1412AD3EF99FE00AEF4FD73" />
+            <ComponentRef Id="cmp7706B391760350892BEF41A80D6BDD44" />
+            <ComponentRef Id="cmpC021D9E6EA761779235C4AABAA8D9804" />
+            <ComponentRef Id="cmp5AA432C5D4F4A3785FD4EAB1152E634A" />
+            <ComponentRef Id="cmpE0F7F3D601D7AFC08DD9D8A42DB45316" />
+            <ComponentRef Id="cmp927B8F0DF0C163866647F2C498333DB2" />
+            <ComponentRef Id="cmp590401DA7F752205E01DE2D70E7FDA8E" />
+            <ComponentRef Id="cmp339471AB5744895601A05FFD7B4443A8" />
+            <ComponentRef Id="cmp3A821DABD4291FB6A86E6F0E59905E31" />
+            <ComponentRef Id="cmp75BBCD0BC18B73914533CAF26F6DE1BB" />
+            <ComponentRef Id="cmp947CF159649CC057011699B8C703B292" />
+            <ComponentRef Id="cmp3A722FA4403414E3298A3461A944F903" />
+            <ComponentRef Id="cmp347778116A3CC327ED8BCE9AC9DBB04F" />
+            <ComponentRef Id="cmp4020EB60D7BE6F90099F9C080219A734" />
+            <ComponentRef Id="cmp8167D39F2EB89F15F3A32D1182BA1C8E" />
+            <ComponentRef Id="cmp4724ACFB8CE57F518B211FBCE4AC174C" />
+            <ComponentRef Id="cmp0F6207BFDC072A5721DFF3E6D805BD11" />
+            <ComponentRef Id="cmp9529A5FDA76E7BD81A4BAD8FC7DB178F" />
+            <ComponentRef Id="cmpFF8F1E7E7E21BC4D7D69EDC0DEF5A232" />
+            <ComponentRef Id="cmpBC438ED2CF0C4D219802C953CF13FEA1" />
+            <ComponentRef Id="cmp58D1F43D5172D8EE4498886005D43EF1" />
+            <ComponentRef Id="cmpF4DA7ABBBCB2BDB7FCCCA86F9F60E52B" />
+            <ComponentRef Id="cmp873690CAD371BDE2732CB0F2F089292A" />
+            <ComponentRef Id="cmp22B2ADE282A96E60A285863CC90404F7" />
+            <ComponentRef Id="cmpF562D7B217259E5DAB9D60ADE1B5806F" />
+            <ComponentRef Id="cmpB5D7D8C145C4E7E8F1625A293C91ADB4" />
+            <ComponentRef Id="cmp1B1AB26DC9C529D005F6BB0DD348030B" />
+            <ComponentRef Id="cmp075BADC0837E4561FB71B6166168DD39" />
+            <ComponentRef Id="cmp2F714146336D869B84E599E956731AC0" />
+            <ComponentRef Id="cmp1C038022977D2C6353FE13A4F02ADF4B" />
+            <ComponentRef Id="cmp8C85EC013B737A985D98973DBEECE750" />
+            <ComponentRef Id="cmp64AFE1F53F4A0DBC9F456F2296560FFD" />
+            <ComponentRef Id="cmp464364E4AA5D0B5444205DAA015B4C8C" />
+            <ComponentRef Id="cmp048D65BED50EB2B5F2373E97F0CCC95A" />
+            <ComponentRef Id="cmp7C4326DAA73D9C29AC3BD58AE85A2F3C" />
+            <ComponentRef Id="cmpD670D2E0633AD5E90F1B659FA4C7EF80" />
+            <ComponentRef Id="cmpCA53C38C61632B3A81F5EEFDF6ADA4A7" />
+            <ComponentRef Id="cmp52446FF859C423B0CA80572043AD0F96" />
+            <ComponentRef Id="cmpFA76D4DEB74A6360D46364F3C6B6166D" />
+            <ComponentRef Id="cmp381539DEEE993BAEAF81AEB48CBBBFA8" />
+            <ComponentRef Id="cmpC6FF7AC0F4A979D63CEF41F03C2DDEE7" />
+            <ComponentRef Id="cmpD573FC9A481DB8DEB3A1F731530B750D" />
+            <ComponentRef Id="cmp37E53F41563D6F8A3E93DC4F74EFC740" />
+            <ComponentRef Id="cmp02B3E014810AF0A0CA3BDC67A9F26CF8" />
+            <ComponentRef Id="cmpDD92469D856F1DA841E5A0BFB715850B" />
+            <ComponentRef Id="cmp08A141264E5B02B3438375CAF5D9CE70" />
+            <ComponentRef Id="cmp0CDB6EB539AA63CB6F68928AABB03826" />
+            <ComponentRef Id="cmp346DAD5CBEF7745656FB4B7FDD36D208" />
+            <ComponentRef Id="cmp399958693C421F31287F64F82AF67E23" />
+            <ComponentRef Id="cmpD625695C1F3C9D6BEA314ABC3D306CEC" />
+            <ComponentRef Id="cmp47A883863D022734221DBC9132428F74" />
+            <ComponentRef Id="cmp963624427A0EBE71700CEE44ADBFF71B" />
+            <ComponentRef Id="cmp619E76D32A2CEBC13D6690A52595A9B1" />
+            <ComponentRef Id="cmp2E3F8708901E2FE8B667EA18CC028072" />
+            <ComponentRef Id="cmpA1CE5FDD2EB1C965D5CDEF9D1C7CE8AB" />
+            <ComponentRef Id="cmpAF2539B65FC18CC4EDEA16028ADE66B6" />
+            <ComponentRef Id="cmp12520225DA1EB6235AB83A310343EF56" />
+            <ComponentRef Id="cmp864E64541971B90081FD80B013C20DBD" />
+            <ComponentRef Id="cmpADC612E040779DAD2C626CE682AF030F" />
+            <ComponentRef Id="cmp21078B00D0400A3885CEC07EC1C3231D" />
+            <ComponentRef Id="cmpF659B3EB438D77144899B37D2F76E16E" />
+            <ComponentRef Id="cmp2EB9945141C1F37F96840D9497720264" />
+            <ComponentRef Id="cmp600637FF13ED2B7D8D1C39DF898DCE13" />
+            <ComponentRef Id="cmp68E3E2F76190198E8CD2B5DC803649F3" />
+            <ComponentRef Id="cmpD8623CABD7638612B6111D22301D06FB" />
+            <ComponentRef Id="cmp1DD7819FD99B350E201E17F0DEDBD38F" />
+            <ComponentRef Id="cmpF842B5E60C24665DD911ADE2980C8CCC" />
+            <ComponentRef Id="cmp76EF262BAA7F9C31960CDD20C2489ABF" />
+            <ComponentRef Id="cmp95EAC8FC52BDC16683D8EE7DC81DD116" />
+            <ComponentRef Id="cmpC25F393E1B01FB87EC7021E5A0B40151" />
+            <ComponentRef Id="cmp324619C657E91CA93BDB5DA6FC262AB4" />
+            <ComponentRef Id="cmp648494F8DF76B526B64E795DAB176242" />
+            <ComponentRef Id="cmp31EAD56A0988311DDCEFF5438E4006C3" />
+            <ComponentRef Id="cmp3B1E0C70E981B8C54C0D63C943B8D729" />
+            <ComponentRef Id="cmpAA9DB37F203980AC0F5D1C8FBEFB6813" />
+            <ComponentRef Id="cmp915B658A9A464F55A3DD589164E7D741" />
+            <ComponentRef Id="cmp4BF2A06DC3CE3C75CF1717409C0F4D52" />
+            <ComponentRef Id="cmp72FDF49F86FBAB3D860145A732F60C9E" />
+            <ComponentRef Id="cmpFFEFBAFC2CCEE8A48777E75818904815" />
+            <ComponentRef Id="cmp2BE23B1CD40EC3B210B3BE13A05BAC3D" />
+            <ComponentRef Id="cmp305015A3E1926C98D1F7A0D056B593BA" />
+            <ComponentRef Id="cmpD135DEEB11BF5C61693D93D6CA159629" />
+            <ComponentRef Id="cmp38DC2D823487F1909F3F623477286941" />
+            <ComponentRef Id="cmp1A5190E9973F2E087237E3B98A82C2D3" />
+            <ComponentRef Id="cmpC7EE6C3EB9E27EC52A82F2EC0555C62C" />
+            <ComponentRef Id="cmpF2DE9BE641FEC2E2B97D3719190415FF" />
+            <ComponentRef Id="cmpDFEC514B3EAA5B5AB6DDF9FA83E030C3" />
+            <ComponentRef Id="cmp9DFC5F3E6C99D80668D743CE796BFF73" />
+            <ComponentRef Id="cmp7085DD6F626660B49BBE536BAF3C751E" />
+            <ComponentRef Id="cmpFC92FB3A1B176D30FB7BC13420AF5D10" />
+            <ComponentRef Id="cmp8761F022978E6423AA17054360EE0702" />
+            <ComponentRef Id="cmp1F060CAAE3B654E26191114FDDC41BB9" />
+            <ComponentRef Id="cmpED4A6DAB672B5551DC9CCD6AEDA2A802" />
+            <ComponentRef Id="cmp6B9C86534453E948E7B179EFC62AE5CB" />
+            <ComponentRef Id="cmp5EAD8F49BFAECF7B499D8AE9ABF73FD9" />
+            <ComponentRef Id="cmpD7B242284AF9B9E3D8263D76E4F565C7" />
+            <ComponentRef Id="cmp25685E31B3FB8817E9AEC5371D8A5594" />
+            <ComponentRef Id="cmp463362076D8A9E2AEC01A0F541E34DA9" />
+            <ComponentRef Id="cmp74B9EA9CE476392CDC2C6C546A83F04C" />
+            <ComponentRef Id="cmpD632B275CA5551C914A65F98681A8897" />
+            <ComponentRef Id="cmpFBF652D665972CC64274DA472AC45F07" />
+            <ComponentRef Id="cmpA57BE96B7960FDEFC39CA34C1E956B79" />
+            <ComponentRef Id="cmp4075F72AE2F240BD300C55BE4CC12548" />
+            <ComponentRef Id="cmp7DA890B4877524F560DFD711DF32E222" />
+            <ComponentRef Id="cmp559A243208E8BE58D7A7C2DE259A0183" />
+            <ComponentRef Id="cmp01C54DB1DFF35A3C1AE0B90014867828" />
+            <ComponentRef Id="cmp9E3AC66C57697CDA85F439B8F8BC14A1" />
+            <ComponentRef Id="cmpD42AD924FC3E569533835041CA815FF6" />
+            <ComponentRef Id="cmp2FBFC7F5B20B7EC1BD8991F220E39178" />
+            <ComponentRef Id="cmpBBD39322C767DA500580685CD0EC6B3F" />
+            <ComponentRef Id="cmp570BA48E50366BC1332AD2331861A16D" />
+            <ComponentRef Id="cmp2BB1BD22522B2D735A2A08D70784F170" />
+            <ComponentRef Id="cmp3F175CD941F02D09CEC838620434149B" />
+            <ComponentRef Id="cmpCFBB2F88A0766F087EA84782072A6154" />
+            <ComponentRef Id="cmpFD310D2638ECF0B079F24AE6D6905151" />
+            <ComponentRef Id="cmp3FBF1801CD08020A8FFB5CA25ABD10E8" />
+            <ComponentRef Id="cmp4B5FA5092AF135CB782122983ADC1D2B" />
+            <ComponentRef Id="cmp85AC0D4354CFD20ABBA7A0C6CAA258A9" />
+            <ComponentRef Id="cmpB19F7944105CA409B888D61BCCB56C3D" />
+            <ComponentRef Id="cmp5B54F4206FFA1E4297AB525B0E656A6D" />
+            <ComponentRef Id="cmp969DA569FA3AB4C0B12B81080299C296" />
+            <ComponentRef Id="cmp1E197FD5F2A45319C6958490F0D740D8" />
+            <ComponentRef Id="cmpB843235D32F6916BAAF9E975D77E3E7C" />
+            <ComponentRef Id="cmp7D0845D85457DCEE963EC9467A350EB7" />
+            <ComponentRef Id="cmpD5D35A05EA028EF37AB38434F74D4A3C" />
+            <ComponentRef Id="cmpE22B495DD8828ED517DEB5D7D231461C" />
+            <ComponentRef Id="cmpBE29EC68116F474EC9C5FED014381BC9" />
+            <ComponentRef Id="cmpC79D0FC515FA91C82C1193AEB25573FE" />
+            <ComponentRef Id="cmp2CD0AF277AC83809A07F8501367148CF" />
+            <ComponentRef Id="cmp8C684A1B876B4C6A9FA9A965F133EF6F" />
+            <ComponentRef Id="cmpFEB1EF03C2306E6FB1B53702AF195025" />
+            <ComponentRef Id="cmp08D36AFC767A6A73C535ECCFA91632D5" />
+            <ComponentRef Id="cmp68AF7B5C9D7FCE30FB28CA36272D6445" />
+            <ComponentRef Id="cmpD836E34F6B912DA17FD766D5887A4BF7" />
+            <ComponentRef Id="cmpE946567F311BF4F1B3217F99AA24D09B" />
+            <ComponentRef Id="cmpDB6FD8DB1744FA9B76B77FBC6CEEC0EA" />
+            <ComponentRef Id="cmp64104E8AC7B28CD6F769833EF68EF0F9" />
+            <ComponentRef Id="cmp645BD6B4EFFF810FFA6F25E28012F6C6" />
+            <ComponentRef Id="cmp424DF80D0551621D6801B60037BE4137" />
+            <ComponentRef Id="cmp1CE1F9143C1B5D5E952E2B651616E44D" />
+            <ComponentRef Id="cmpD40D1179FCF96A5F4D24EEB4D441704B" />
+            <ComponentRef Id="cmp34790E4EE50E7E3CB1CB91E517F970AC" />
+            <ComponentRef Id="cmp7ED7F5C4AC7A8F37272D5412EC99E716" />
+            <ComponentRef Id="cmpFAA7B6C9A36EB94316E8750F3F4357CC" />
+            <ComponentRef Id="cmp0C8DEC239149495618B68B3658CC815B" />
+            <ComponentRef Id="cmpADEE8863CA7F4C53A8BADA00C9854F0E" />
+            <ComponentRef Id="cmp90F5989BDDDCB7A66F6D4B2C01C2BF14" />
+            <ComponentRef Id="cmpCFEEBC3BFEE8A7D15B84D11EF7DBB7C4" />
+            <ComponentRef Id="cmpD378FCA16A9A989E582107D219EF5E50" />
+            <ComponentRef Id="cmpCD060D344173864575F1B2FEBED62817" />
+            <ComponentRef Id="cmp4F804F8519E7906BCB8B0B6A115F0308" />
+            <ComponentRef Id="cmp1EFD6A6C4F785916C8A44D374A72BE15" />
+            <ComponentRef Id="cmpC837A26E36D6903D9F9E4B5B8FCE5BB1" />
+            <ComponentRef Id="cmpA370F53294A434CC4A222814223FB0A3" />
+            <ComponentRef Id="cmp29D84E388473B39CDED257B09E18FB6F" />
+            <ComponentRef Id="cmpE41D9712B7C03DD5A9A2720D0132DB50" />
+            <ComponentRef Id="cmp88020DD949F23C28A5529A6993136D26" />
+            <ComponentRef Id="cmpC7EBDE3873C7C60457B65FB6C0B5DF84" />
+            <ComponentRef Id="cmpD944F671962528F26566E70BCBABF82C" />
+            <ComponentRef Id="cmpA50B340212DA879179AEAC9024C4A4CE" />
+            <ComponentRef Id="cmp5D63F2E0E2134D443839C6D1DB7942E5" />
+            <ComponentRef Id="cmp98EEC74F7468347282EAD27A0D6800DE" />
+            <ComponentRef Id="cmpF142AC4350C81D919CB65E30911AA37D" />
+            <ComponentRef Id="cmp5971D0DC101E6B5AB818F4489F62EF19" />
+            <ComponentRef Id="cmpF1C4DA475588048E62297B3E1A97B4DE" />
+            <ComponentRef Id="cmpC2A4C37C6AB104EBDD9A86D15678CA42" />
+            <ComponentRef Id="cmp1BC5CBB53E98AEEAE926A7DE27F8102E" />
+            <ComponentRef Id="cmp11323B4F37019A1BB9A678AC525ABD2F" />
+            <ComponentRef Id="cmp658EDBE45C05F5735E4FEDC67E74EB4C" />
+            <ComponentRef Id="cmpB8969DA3E23F042963C576CABA509419" />
+            <ComponentRef Id="cmp393887EBB6AAB4613424418EE3364890" />
+            <ComponentRef Id="cmp56432159F0D50C785004BBDF40DEBC84" />
+            <ComponentRef Id="cmp14841EF3B46681918B966024893211D4" />
+        </Feature>
+        <Icon Id="PyTermConnectIcon" SourceFile="e:\Codes\pytermconnect\build\current-msi-extract\Icon\PyTermConnectIcon" />
+        <MajorUpgrade DowngradeErrorMessage="Une version plus recente de PyTermConnect est deja installee." Schedule="afterInstallValidate" />
+        <Media Id="1" Cabinet="cab1.cab" EmbedCab="yes" />
+        <Property Id="ALLUSERS" Value="1" />
+        <Property Id="ARPNOREPAIR" Value="1" />
+        <Property Id="ARPPRODUCTICON" Value="PyTermConnectIcon" />
+        <Property Id="WIX_DOWNGRADE_DETECTED" Secure="yes" />
+        <Property Id="WIX_UPGRADE_DETECTED" Secure="yes" />
+        <UIRef Id="WixUI_InstallDir" />
+    </Product>
+</Wix>

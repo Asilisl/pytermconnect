@@ -120,6 +120,28 @@ $namespaceManager.AddNamespace("wix", "http://schemas.microsoft.com/wix/2006/wi"
 foreach ($component in $filesXml.SelectNodes("//wix:Component", $namespaceManager)) {
     $component.SetAttribute("Win64", "yes")
 }
+$socketFile = $filesXml.SelectSingleNode(
+    "//wix:File[contains(@Source, '_socket.pyd')]", $namespaceManager
+)
+if ($null -eq $socketFile) {
+    throw "_socket.pyd introuvable dans l'inventaire PyInstaller."
+}
+$socketComponent = $socketFile.ParentNode
+$existingRemove = $socketComponent.SelectSingleNode(
+    "wix:RemoveFile[@Id='RemoveSocketPyd']", $namespaceManager
+)
+if ($null -eq $existingRemove) {
+    $removeFile = $filesXml.CreateElement(
+        "RemoveFile", $filesXml.DocumentElement.NamespaceURI
+    )
+    $removeFile.SetAttribute("Id", "RemoveSocketPyd")
+    $removeFile.SetAttribute(
+        "Directory", $socketFile.ParentNode.ParentNode.GetAttribute("Id")
+    )
+    $removeFile.SetAttribute("Name", "_socket.pyd")
+    $removeFile.SetAttribute("On", "install")
+    $socketComponent.AppendChild($removeFile)
+}
 $filesXml.Save($filesWxs)
 
 Write-Host "Compilation du paquet MSI..."
