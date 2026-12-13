@@ -350,12 +350,22 @@ class TerminalWidget(QWidget):
 
         self._on_write = lambda data: None  # branché par le producteur (SSH/ConPTY)
         self._on_resize = lambda rows, cols: None
+        self._on_broadcast = lambda source, data: None
 
     # ----------------------------------------------------------- côté producteur
     def attach_writer(self, on_write, on_resize) -> None:
         """Branché par MainWindow : redirige la saisie vers SSH ou ConPTY."""
         self._on_write = on_write
         self._on_resize = on_resize
+
+    def set_broadcast_writer(self, on_broadcast) -> None:
+        """Reçoit la source et les octets à diffuser aux autres terminaux."""
+        self._on_broadcast = on_broadcast
+
+    def write_payload(self, payload: bytes, *, broadcast: bool = True) -> None:
+        self._on_write(payload)
+        if broadcast:
+            self._on_broadcast(self, payload)
 
     def apply_appearance(self, appearance: TerminalAppearance) -> None:
         self.appearance = appearance
@@ -505,7 +515,7 @@ class TerminalWidget(QWidget):
         key_name = _qt_key_to_logical(event.key())
         payload = encode_key(event.text(), key_name, frozenset(modifiers))
         if payload:
-            self._on_write(payload)
+            self.write_payload(payload)
             return True
         return False
 
@@ -560,7 +570,7 @@ class TerminalWidget(QWidget):
             return
         # \r\n et \n → \r
         payload = text.replace("\r\n", "\r").replace("\n", "\r").encode("utf-8")
-        self._on_write(payload)
+        self.write_payload(payload)
 
     def focusInEvent(self, event) -> None:
         super().focusInEvent(event)

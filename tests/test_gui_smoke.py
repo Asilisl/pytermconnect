@@ -1,6 +1,7 @@
 """Test de fumée GUI — valide que la fenêtre se construit.
 Requiert QT_QPA_PLATFORM=offscreen en CI (headless)."""
-from PySide6.QtCore import QProcess
+from PySide6.QtCore import QEvent, QProcess, Qt
+from PySide6.QtGui import QKeyEvent
 from PySide6.QtWidgets import QLabel
 
 from pytermconnect import __version__
@@ -316,3 +317,34 @@ def test_terminal_incremental_history_matches_emulator(qapp):
 
     assert len(terminal.screen.scrollback_lines) == 3
     terminal.close()
+
+
+def test_multi_execution_broadcasts_to_other_terminals(qapp):
+    window = MainWindow()
+    window.close_tab(0)
+    source = TerminalWidget()
+    target_one = TerminalWidget()
+    target_two = TerminalWidget()
+    writes = {source: [], target_one: [], target_two: []}
+
+    for terminal in (source, target_one, target_two):
+        terminal.attach_writer(
+            lambda payload, terminal=terminal: writes[terminal].append(payload),
+            lambda _rows, _cols: None,
+        )
+        terminal.set_broadcast_writer(window._broadcast_input)
+        window.add_tab(terminal, "terminal")
+
+    window._multi_execution_action.setChecked(True)
+    key_event = QKeyEvent(
+        QEvent.Type.KeyPress,
+        Qt.Key.Key_A,
+        Qt.KeyboardModifier.NoModifier,
+        "a",
+    )
+    assert source.handle_key(key_event)
+
+    assert writes[source] == [b"a"]
+    assert writes[target_one] == [b"a"]
+    assert writes[target_two] == [b"a"]
+    window.close()

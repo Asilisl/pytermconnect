@@ -73,6 +73,7 @@ class MainWindow(QMainWindow):
         self._settings = QSettings()
         self._update_check_running = False
         self._update_download_running = False
+        self._multi_execution_enabled = False
         self._appearance = self._load_appearance()
         try:
             normal_size = int(self._settings.value(
@@ -264,6 +265,13 @@ class MainWindow(QMainWindow):
         act_search.triggered.connect(self.search_current_terminal)
         session_menu.addAction(act_search)
 
+        act_multi_execution = QAction("Exécution multiple", self)
+        act_multi_execution.setCheckable(True)
+        act_multi_execution.setShortcut(QKeySequence("Ctrl+Shift+M"))
+        act_multi_execution.toggled.connect(self._toggle_multi_execution)
+        session_menu.addAction(act_multi_execution)
+        self._multi_execution_action = act_multi_execution
+
         act_quit = QAction("Quitter", self)
         act_quit.setShortcut(QKeySequence("Ctrl+Q"))
         act_quit.triggered.connect(self.close)
@@ -337,6 +345,23 @@ class MainWindow(QMainWindow):
             if isinstance(widget, TerminalWidget):
                 widget.apply_appearance(self._appearance)
         self._save_appearance()
+
+    def _toggle_multi_execution(self, enabled: bool) -> None:
+        self._multi_execution_enabled = enabled
+        message = (
+            "Exécution multiple activée : les saisies sont envoyées à tous les terminaux."
+            if enabled
+            else "Exécution multiple désactivée."
+        )
+        self.statusBar().showMessage(message)
+
+    def _broadcast_input(self, source: TerminalWidget, payload: bytes) -> None:
+        if not self._multi_execution_enabled:
+            return
+        for index in range(self.tabs.count()):
+            target = self.tabs.widget(index)
+            if isinstance(target, TerminalWidget) and target is not source:
+                target.write_payload(payload, broadcast=False)
 
     def _refresh_sessions(self) -> None:
         unlocked = self._vault.is_unlocked
@@ -501,6 +526,7 @@ class MainWindow(QMainWindow):
         widget = TerminalWidget(appearance=self._appearance)
         proc = LocalShellProcess("powershell.exe")
         widget.attach_writer(proc.write, proc.resize)
+        widget.set_broadcast_writer(self._broadcast_input)
         self.add_tab(widget, "PowerShell")
         self._shells[widget] = proc
 
@@ -619,6 +645,7 @@ class MainWindow(QMainWindow):
             ),
         )
         widget.attach_writer(session.write, session.resize)
+        widget.set_broadcast_writer(self._broadcast_input)
         self._sshs[widget] = session
         asyncio.ensure_future(session.start())
 
