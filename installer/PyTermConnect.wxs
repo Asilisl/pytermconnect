@@ -14,7 +14,7 @@
       Compressed="yes"
       InstallScope="perMachine"
       Platform="x64"
-      Description="PyTermConnect - Terminal SSH/SFTP/RDP" />
+      Description="PyTermConnect - Terminal SSH/SFTP/RDP/VNC" />
 
     <MajorUpgrade
       DowngradeErrorMessage="Une version plus recente de PyTermConnect est deja installee." />

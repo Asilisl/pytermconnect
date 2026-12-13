@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pytermconnect"
-version = "0.2.5"
-description = "Terminal SSH/SFTP/RDP multi-onglets pour Windows (type MobaXterm)"
+version = "0.2.6"
+description = "Terminal SSH/SFTP/RDP/VNC multi-onglets pour Windows"
 requires-python = ">=3.11"
 dependencies = [
     "PySide6>=6.6",

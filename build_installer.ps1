@@ -108,7 +108,7 @@ $filesWxs = Join-Path $buildDir "files.wxs"
 $mainWxs = Join-Path $installerDir "PyTermConnect.wxs"
 
 Write-Host "Inventaire des fichiers PyInstaller..."
-& $heat dir $distDir -nologo -sfrag -srd -sreg -gg -platform x64 -cg PyTermConnectFiles `
+& $heat dir $distDir -nologo -sfrag -srd -sreg -ag -platform x64 -cg PyTermConnectFiles `
     -dr INSTALLFOLDER -var var.SourceDir -out $filesWxs
 if ($LASTEXITCODE -ne 0) {
     throw "heat.exe a echoue."
@@ -119,6 +119,25 @@ $namespaceManager = New-Object System.Xml.XmlNamespaceManager($filesXml.NameTabl
 $namespaceManager.AddNamespace("wix", "http://schemas.microsoft.com/wix/2006/wi")
 foreach ($component in $filesXml.SelectNodes("//wix:Component", $namespaceManager)) {
     $component.SetAttribute("Win64", "yes")
+
+    $file = $component.SelectSingleNode("wix:File", $namespaceManager)
+    if ($file) {
+        $fileName = [System.IO.Path]::GetFileName($file.GetAttribute("Source"))
+        $cleanupIds = @{
+            "python314.dll" = "RemovePython314Dll"
+            "_socket.pyd" = "RemoveSocketPyd"
+        }
+        if ($cleanupIds.ContainsKey($fileName)) {
+            $removeFile = $filesXml.CreateElement(
+                "RemoveFile",
+                $filesXml.DocumentElement.NamespaceURI
+            )
+            $removeFile.SetAttribute("Id", $cleanupIds[$fileName])
+            $removeFile.SetAttribute("Name", $fileName)
+            $removeFile.SetAttribute("On", "install")
+            $component.AppendChild($removeFile)
+        }
+    }
 }
 $filesXml.Save($filesWxs)
 
