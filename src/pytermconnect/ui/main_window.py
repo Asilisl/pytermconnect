@@ -15,10 +15,13 @@ from PySide6.QtCore import QObject, QSettings, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QColor, QKeySequence
 from PySide6.QtWidgets import (
     QDialog,
+    QGroupBox,
     QLabel,
     QMainWindow,
     QMessageBox,
+    QSplitter,
     QTabWidget,
+    QVBoxLayout,
     QWidget,
 )
 
@@ -59,6 +62,46 @@ class _UpdateDownloadBridge(QObject):
     error = Signal(str)
 
 
+class _MultiExecutionView(QWidget):
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.splitter)
+        self._containers: dict[TerminalWidget, QGroupBox] = {}
+
+    def add_terminal(self, terminal: TerminalWidget, title: str) -> None:
+        container = QGroupBox(title, self)
+        layout = QVBoxLayout(container)
+        layout.setContentsMargins(4, 4, 4, 4)
+        layout.addWidget(terminal)
+        self.splitter.addWidget(container)
+        self._containers[terminal] = container
+        self.update_layout()
+
+    def remove_terminal(self, terminal: TerminalWidget) -> None:
+        container = self._containers.pop(terminal, None)
+        if container is None:
+            return
+        container.layout().removeWidget(terminal)
+        container.setParent(None)
+        container.deleteLater()
+        terminal.setParent(None)
+        self.update_layout()
+
+    def update_layout(self) -> None:
+        count = len(self._containers)
+        orientation = (
+            Qt.Orientation.Horizontal
+            if count <= 2
+            else Qt.Orientation.Vertical
+        )
+        self.splitter.setOrientation(orientation)
+        if count:
+            self.splitter.setSizes([1] * count)
+
+
 class MainWindow(QMainWindow):
     def __init__(self, vault: SessionVault | None = None) -> None:
         super().__init__()
@@ -74,6 +117,13 @@ class MainWindow(QMainWindow):
         self._update_check_running = False
         self._update_download_running = False
         self._multi_execution_enabled = False
+        self._multi_view = _MultiExecutionView(self)
+        self._multi_terminals: list[TerminalWidget] = []
+        self._multi_original_tabs: dict[
+            TerminalWidget,
+            tuple[int, str],
+        ] = {}
+        self._multi_terminal_titles: dict[TerminalWidget, str] = {}
         self._appearance = self._load_appearance()
         try:
             normal_size = int(self._settings.value(
@@ -233,6 +283,12 @@ class MainWindow(QMainWindow):
 
     def add_tab(self, widget, title: str) -> int:
         """Point d'entrée unique pour tout contenu d'onglet."""
+        if self._multi_execution_enabled and isinstance(widget, TerminalWidget):
+            self._multi_terminals.append(widget)
+            self._multi_terminal_titles[widget] = title
+            self._multi_view.add_terminal(widget, title)
+            self.tabs.setCurrentWidget(self._multi_view)
+            return self.tabs.indexOf(self._multi_view)
         return self.tabs.addTab(widget, title)
     
     def _build_menus(self) -> None:
@@ -344,10 +400,15 @@ class MainWindow(QMainWindow):
             widget = self.tabs.widget(index)
             if isinstance(widget, TerminalWidget):
                 widget.apply_appearance(self._appearance)
+        for terminal in self._multi_terminals:
+            terminal.apply_appearance(self._appearance)
         self._save_appearance()
 
     def _toggle_multi_execution(self, enabled: bool) -> None:
-        self._multi_execution_enabled = enabled
+        if enabled:
+            self._enter_multi_execution()
+        else:
+            self._exit_multi_execution()
         message = (
             "Exécution multiple activée : les saisies sont envoyées à tous les terminaux."
             if enabled
@@ -358,10 +419,56 @@ class MainWindow(QMainWindow):
     def _broadcast_input(self, source: TerminalWidget, payload: bytes) -> None:
         if not self._multi_execution_enabled:
             return
-        for index in range(self.tabs.count()):
-            target = self.tabs.widget(index)
-            if isinstance(target, TerminalWidget) and target is not source:
+        for target in self._multi_terminals:
+            if target is not source:
                 target.write_payload(payload, broadcast=False)
+
+    def _enter_multi_execution(self) -> None:
+        self._multi_execution_enabled = True
+        self._multi_original_tabs.clear()
+        self._multi_terminal_titles.clear()
+        self._multi_terminals.clear()
+
+        terminal_states = []
+        for index in reversed(range(self.tabs.count())):
+            widget = self.tabs.widget(index)
+            if isinstance(widget, TerminalWidget):
+                terminal_states.append((widget, self.tabs.tabText(index), index))
+                self.tabs.removeTab(index)
+
+        for widget, title, index in reversed(terminal_states):
+            self._multi_original_tabs[widget] = (index, title)
+            self._multi_terminal_titles[widget] = title
+            self._multi_terminals.append(widget)
+            self._multi_view.add_terminal(widget, title)
+
+        self.tabs.addTab(self._multi_view, "Exécution multiple")
+        self.tabs.setCurrentWidget(self._multi_view)
+        self._multi_view.update_layout()
+
+    def _exit_multi_execution(self) -> None:
+        self._multi_execution_enabled = False
+        index = self.tabs.indexOf(self._multi_view)
+        if index >= 0:
+            self.tabs.removeTab(index)
+
+        for terminal in list(self._multi_terminals):
+            title = self._multi_terminal_titles.pop(terminal, "")
+            original = self._multi_original_tabs.pop(terminal, None)
+            self._multi_view.remove_terminal(terminal)
+            if original is None:
+                self.tabs.addTab(terminal, title)
+            else:
+                original_index, _ = original
+                self.tabs.insertTab(
+                    min(original_index, self.tabs.count()),
+                    terminal,
+                    title,
+                )
+            self._multi_terminals.remove(terminal)
+
+        self._multi_original_tabs.clear()
+        self._multi_terminal_titles.clear()
 
     def _refresh_sessions(self) -> None:
         unlocked = self._vault.is_unlocked
@@ -666,6 +773,14 @@ class MainWindow(QMainWindow):
         widget = self.tabs.widget(index)
         if widget is None:
             return
+        if widget is self._multi_view:
+            for terminal in list(self._multi_terminals):
+                self._close_widget(terminal)
+            self._multi_execution_action.setChecked(False)
+            return
+        self._close_widget(widget)
+
+    def _close_widget(self, widget: QWidget) -> None:
         proc = self._shells.pop(widget, None)
         if proc is not None:
             proc.terminate()
@@ -681,11 +796,19 @@ class MainWindow(QMainWindow):
             vnc_session.stop()
         if isinstance(widget, (FileBrowserWidget, TFTPWidget)):
             widget.stop()
-        self.tabs.removeTab(index)
+        if widget in self._multi_terminals:
+            self._multi_view.remove_terminal(widget)
+            self._multi_terminals.remove(widget)
+            self._multi_original_tabs.pop(widget, None)
+            self._multi_terminal_titles.pop(widget, None)
+        else:
+            index = self.tabs.indexOf(widget)
+            if index >= 0:
+                self.tabs.removeTab(index)
         widget.deleteLater()
 
     def closeEvent(self, event) -> None:
-        for index in reversed(range(self.tabs.count())):
-            self.close_tab(index)
+        while self.tabs.count():
+            self.close_tab(self.tabs.count() - 1)
         self._vault.lock()
         super().closeEvent(event)

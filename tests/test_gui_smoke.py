@@ -348,3 +348,32 @@ def test_multi_execution_broadcasts_to_other_terminals(qapp):
     assert writes[target_one] == [b"a"]
     assert writes[target_two] == [b"a"]
     window.close()
+
+
+def test_multi_execution_tiles_two_horizontally_and_three_vertically(qapp):
+    window = MainWindow()
+    window.close_tab(0)
+    terminal_one = TerminalWidget()
+    terminal_two = TerminalWidget()
+    terminal_three = TerminalWidget()
+
+    window.add_tab(terminal_one, "SSH 1")
+    window.add_tab(terminal_two, "SSH 2")
+    window._multi_execution_action.setChecked(True)
+
+    assert window._multi_view.splitter.orientation() == Qt.Orientation.Horizontal
+    assert window.tabs.currentWidget() is window._multi_view
+    assert window._multi_view.splitter.count() == 2
+
+    window.add_tab(terminal_three, "SSH 3")
+
+    assert window._multi_view.splitter.orientation() == Qt.Orientation.Vertical
+    assert window._multi_view.splitter.count() == 3
+
+    window._multi_execution_action.setChecked(False)
+
+    assert window.tabs.count() == 3
+    assert window.tabs.widget(0) is terminal_one
+    assert window.tabs.widget(1) is terminal_two
+    assert window.tabs.widget(2) is terminal_three
+    window.close()
