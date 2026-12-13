@@ -367,6 +367,8 @@ def test_multi_execution_restores_terminal_keyboard_focus(qapp):
     qapp.processEvents()
 
     assert window._multi_view.splitter.count() == 1
+    assert terminal.isVisible()
+    assert terminal.view.isVisible()
     assert qapp.focusWidget() is terminal.view
     QTest.keyClick(terminal.view, Qt.Key.Key_A)
     assert writes == [b"a"]

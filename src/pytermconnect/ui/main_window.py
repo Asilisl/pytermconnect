@@ -76,6 +76,7 @@ class _MultiExecutionView(QWidget):
         layout = QVBoxLayout(container)
         layout.setContentsMargins(4, 4, 4, 4)
         layout.addWidget(terminal)
+        terminal.show()
         self.splitter.addWidget(container)
         self._containers[terminal] = container
         self.update_layout()
