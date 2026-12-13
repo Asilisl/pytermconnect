@@ -28,14 +28,29 @@ jobs:
   build:
     runs-on: windows-latest
     needs: [lint, test]
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -e ".[dev]"
-      - run: powershell -ExecutionPolicy Bypass -File ./build_installer.ps1
-      - uses: actions/upload-artifact@v4
+      - name: Générer le MSI
+        run: |
+          powershell.exe -ExecutionPolicy Bypass -File ./build_installer.ps1
+      - name: Commit et Push le nouveau MSI
+        shell: pwsh
+        run: |
+          $version = (Get-Content src/pytermconnect/__init__.py | Select-String '__version__\s*=\s*"([^"]+)"').Matches.Groups[1].Value
+          git add dist/PyTermConnect-$version-win64.msi
+          git commit -m "Add new MSI $version" -a
+          git push
+      - name: Upload artifact for v0.5.0
+        if: contains(github.ref, 'v0.5')
+        uses: actions/upload-artifact@v4
         with:
           name: PyTermConnect-windows
           path: |
