@@ -65,10 +65,15 @@ function Install-WixTools {
 if (-not $SkipPyInstaller) {
     $python = Resolve-Python
     Write-Host "Creation de l'executable PyTermConnect..."
-    & $python -m PyInstaller --noconfirm --clean --windowed `
+    & $python -m PyInstaller --noconfirm --clean --windowed --onefile `
         --name PyTermConnect --paths src `
         --icon src\pytermconnect\assets\logo.ico `
         --add-data "src\pytermconnect\assets\logo.ico;pytermconnect\assets" `
+        --hidden-import "_socket" `
+        --hidden-import "cryptography" `
+        --hidden-import "Pillow" `
+        --hidden-import "PyQt5.QtCore" `
+        --hidden-import "PySide6.QtCore" `
         src/pytermconnect/__main__.py
     if ($LASTEXITCODE -ne 0) {
         throw "PyInstaller a echoue."

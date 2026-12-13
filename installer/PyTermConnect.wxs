@@ -9,6 +9,9 @@
     Manufacturer="PyTermConnect"
     UpgradeCode="{B5F933A4-2307-4D5C-A091-68955C9486BC}">
 
+    <!-- Recommandation de scope utilisateur en cas d'échec d'installation ou de contraintes -->
+    <!-- Si l'installation échoue ou que les dépendances sont absentes, recommande le scope utilisateur -->
+    <Condition Message="Le projet PyTermConnect nécessite Python et ses dépendances (Cryptography, Pillow, PyQt5/PySide6). L'installation en mode machine nécessite des privilèges administrateur. Si vous avez un problème d'installation ou ne trouvez pas ces bibliothèques, veuillez installer en mode utilisateur : lancez le gestionnaire d'installation (si possible) puis sélectionnez 'Modification', choisissez l'option <b>Définir l'emplacement</b>, et modifiez les propriétés de l'installer pour changer 'L'installer se doit d'être installé dans' à '<b>Dans ce PC uniquement>' ou à '<b>Autre emplacement (par défaut)</b>'. De plus, assurez-vous que Python est configuré sur votre système." Administrator="yes" />
     <Package
       InstallerVersion="500"
       Compressed="yes"
@@ -23,9 +26,12 @@
     <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
     <Property Id="ARPNOREPAIR" Value="1" />
     <Property Id="ARPPRODUCTICON" Value="PyTermConnectIcon" />
+    <!-- Désactiver le prompt de confirmation au démarrage -->
+    <Property Id="ARPPROPNOREGISTRYPROMPT" Value="1" />
+    <Property Id="WIXUI_EXITBROWSER" Value="1" />
     <Icon
       Id="PyTermConnectIcon"
-      SourceFile="$(var.SourceDir)\_internal\pytermconnect\assets\logo.ico" />
+      SourceFile="$(var.ProductDir)\_internal\pytermconnect\assets\logo.ico" />
 
     <Feature Id="MainFeature" Title="PyTermConnect" Level="1" AllowAdvertise="no">
       <ComponentGroupRef Id="PyTermConnectFiles" />
