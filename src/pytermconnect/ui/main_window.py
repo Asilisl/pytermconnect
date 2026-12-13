@@ -1,6 +1,6 @@
 """Fenêtre principale : dock sessions à gauche, zone d'onglets au centre.
 
-Chaque type de contenu (terminal local, SSH, SFTP, RDP) est un QWidget
+Chaque type de contenu (terminal local, SSH, SFTP, RDP, VNC) est un QWidget
 inséré via add_tab() ; l'onglet lui-même reste générique.
 """
 from __future__ import annotations
@@ -46,6 +46,7 @@ from .rdp_session_widget import RdpSessionWidget
 from .session_dock import SessionDock
 from .terminal_widget import TerminalAppearance, TerminalWidget
 from .tftp_widget import TFTPWidget
+from .vnc_session_widget import VncSessionWidget
 
 
 class _UpdateCheckBridge(QObject):
@@ -67,6 +68,7 @@ class MainWindow(QMainWindow):
         self._sshs: dict[QWidget, SSHSession] = {}
         self._rdps: dict[QWidget, RdpSessionWidget] = {}
         self._rdp_session_ids: dict[QWidget, str] = {}
+        self._vncs: dict[QWidget, VncSessionWidget] = {}
         self._vault = vault or SessionVault(default_vault_path())
         self._settings = QSettings()
         self._update_check_running = False
@@ -430,6 +432,8 @@ class MainWindow(QMainWindow):
         saved.password = None
         if config.kind is SessionKind.RDP:
             self.open_rdp_tab(config, session_id)
+        elif config.kind is SessionKind.VNC:
+            self.open_vnc_tab(config)
         elif config.kind is SessionKind.SSH:
             self.open_ssh_tab(config, saved_session_id=session_id)
         elif config.kind in {SessionKind.FTP, SessionKind.FTPS}:
@@ -458,6 +462,16 @@ class MainWindow(QMainWindow):
         self.tabs.setCurrentIndex(index)
         self._rdps[widget] = widget
         self._rdp_session_ids[widget] = session_id
+        widget.launch()
+
+    def open_vnc_tab(self, config: SessionConfig) -> None:
+        if config.kind is not SessionKind.VNC:
+            raise ValueError("La configuration doit être une session VNC.")
+
+        widget = VncSessionWidget(config)
+        index = self.add_tab(widget, f"🖥 {config.name}")
+        self.tabs.setCurrentIndex(index)
+        self._vncs[widget] = widget
         widget.launch()
 
     def zoom_terminal(self, steps: int) -> None:
@@ -513,6 +527,8 @@ class MainWindow(QMainWindow):
                 self._rdps[widget].config,
                 self._rdp_session_ids[widget],
             )
+        elif widget in self._vncs:
+            self.open_vnc_tab(self._vncs[widget].config)
         elif isinstance(widget, FileBrowserWidget):
             self.open_file_browser_tab(widget.config)
         elif isinstance(widget, TFTPWidget):
@@ -536,6 +552,8 @@ class MainWindow(QMainWindow):
             self.open_ssh_tab(config)
         elif config.kind in {SessionKind.FTP, SessionKind.FTPS}:
             self.open_file_browser_tab(config)
+        elif config.kind is SessionKind.VNC:
+            self.open_vnc_tab(config)
         else:
             self.open_tftp_tab(config)
 
@@ -631,6 +649,9 @@ class MainWindow(QMainWindow):
         self._rdp_session_ids.pop(widget, None)
         if rdp_session is not None:
             rdp_session.stop()
+        vnc_session = self._vncs.pop(widget, None)
+        if vnc_session is not None:
+            vnc_session.stop()
         if isinstance(widget, (FileBrowserWidget, TFTPWidget)):
             widget.stop()
         self.tabs.removeTab(index)

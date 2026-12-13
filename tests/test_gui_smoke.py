@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QLabel
 from pytermconnect import __version__
 from pytermconnect.core.config import SessionConfig, SessionKind
 from pytermconnect.core.credential_vault import SessionVault
-from pytermconnect.ui import rdp_session_widget
+from pytermconnect.ui import rdp_session_widget, vnc_session_widget
 from pytermconnect.ui.main_window import MainWindow
 from pytermconnect.ui.rdp_session_widget import RdpSessionWidget
 from pytermconnect.ui.terminal_widget import (
@@ -14,6 +14,7 @@ from pytermconnect.ui.terminal_widget import (
     TerminalRenderer,
     TerminalWidget,
 )
+from pytermconnect.ui.vnc_session_widget import VncSessionWidget
 
 
 def test_main_window_opens(qapp):
@@ -72,6 +73,81 @@ def test_saved_rdp_profile_opens_mstsc_tab(monkeypatch, qapp, tmp_path):
     assert isinstance(window.tabs.currentWidget(), RdpSessionWidget)
     assert window.tabs.tabText(window.tabs.currentIndex()) == "🖥 office"
     window.close()
+
+
+def test_saved_vnc_profile_opens_vnc_tab(monkeypatch, qapp, tmp_path):
+    vault = SessionVault(tmp_path / "sessions.vault")
+    vault.create("a-long-master-passphrase")
+    session_id = vault.add_session(
+        SessionConfig(
+            name="office",
+            kind=SessionKind.VNC,
+            host="desktop.example",
+        ),
+        None,
+    )
+    monkeypatch.setattr(VncSessionWidget, "launch", lambda self: None)
+    window = MainWindow(vault)
+
+    window.connect_saved_session(session_id)
+
+    assert isinstance(window.tabs.currentWidget(), VncSessionWidget)
+    assert window.tabs.tabText(window.tabs.currentIndex()) == "🖥 office"
+    window.close()
+
+
+def test_vnc_widget_passes_host_and_port_to_viewer(monkeypatch, qapp):
+    class _Signal:
+        def connect(self, callback):
+            self.callback = callback
+
+        def emit(self, *args):
+            self.callback(*args)
+
+    class _Process:
+        ProcessState = QProcess.ProcessState
+
+        def __init__(self, _parent):
+            self.started = _Signal()
+            self.finished = _Signal()
+            self.errorOccurred = _Signal()
+            self._state = self.ProcessState.NotRunning
+            self.arguments = []
+
+        def state(self):
+            return self._state
+
+        def setProgram(self, program):
+            self.program = program
+
+        def setArguments(self, arguments):
+            self.arguments = arguments
+
+        def start(self):
+            self._state = self.ProcessState.Running
+            self.started.emit()
+
+    monkeypatch.setattr(vnc_session_widget, "QProcess", _Process)
+    monkeypatch.setattr(
+        vnc_session_widget,
+        "vncviewer_executable",
+        lambda: "vncviewer.exe",
+    )
+    widget = VncSessionWidget(
+        SessionConfig(
+            name="office",
+            kind=SessionKind.VNC,
+            host="desktop.example",
+            port=5901,
+        )
+    )
+
+    widget.launch()
+
+    assert widget._process.program == "vncviewer.exe"
+    assert widget._process.arguments == ["desktop.example::5901"]
+    assert "ouverte" in widget.status_label.text()
+    widget.close()
 
 
 def test_rdp_widget_passes_only_temp_file_to_mstsc_and_cleans_it(

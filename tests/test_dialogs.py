@@ -45,6 +45,22 @@ def test_quick_connect_supports_ftp(qapp):
     dialog.close()
 
 
+def test_quick_connect_supports_vnc(qapp):
+    dialog = QuickConnectDialog()
+    dialog.kind_combo.setCurrentIndex(
+        dialog.kind_combo.findData(SessionKind.VNC)
+    )
+    dialog.host_edit.setText("desktop.example")
+
+    config = dialog.session_config()
+
+    assert config is not None
+    assert config.kind is SessionKind.VNC
+    assert config.effective_port == 5900
+    assert dialog.user_edit.isHidden()
+    dialog.close()
+
+
 def test_terminal_appearance_dialog_returns_selected_settings(qapp):
     appearance = TerminalAppearance(
         font_family="Consolas",
@@ -171,6 +187,26 @@ def test_saved_session_dialog_creates_fullscreen_rdp_profile(qapp):
     assert config.rdp_width == 1920
     assert config.rdp_height == 1080
     assert password == "rdp-secret"
+    dialog.close()
+
+
+def test_saved_vnc_session_uses_external_viewer_auth(qapp):
+    dialog = SavedSessionDialog()
+    dialog.kind_combo.setCurrentIndex(
+        dialog.kind_combo.findData(SessionKind.VNC)
+    )
+    dialog.name_edit.setText("remote desktop")
+    dialog.host_edit.setText("desktop.example")
+
+    saved = dialog.saved_session()
+
+    assert saved is not None
+    config, password = saved
+    assert config.kind is SessionKind.VNC
+    assert config.effective_port == 5900
+    assert password is None
+    assert dialog.username_edit.isHidden()
+    assert dialog.password_edit.isHidden()
     dialog.close()
 
 

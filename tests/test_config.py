@@ -25,6 +25,7 @@ def test_default_ports():
         kind=SessionKind.TFTP,
     ).effective_port == 69
     assert SessionConfig(name="pc", kind=SessionKind.RDP).effective_port == 3389
+    assert SessionConfig(name="pc", kind=SessionKind.VNC).effective_port == 5900
     assert SessionConfig(name="srv", port=2222).effective_port == 2222
 
 

@@ -15,6 +15,7 @@ class SessionKind(str, Enum):
     FTPS = "ftps"
     TFTP = "tftp"
     RDP = "rdp"
+    VNC = "vnc"
     LOCAL_SHELL = "local_shell"
 
 
@@ -36,6 +37,7 @@ DEFAULT_PORTS: dict[SessionKind, int] = {
     SessionKind.FTPS: 21,
     SessionKind.TFTP: 69,
     SessionKind.RDP: 3389,
+    SessionKind.VNC: 5900,
     SessionKind.LOCAL_SHELL: 0,
 }
 

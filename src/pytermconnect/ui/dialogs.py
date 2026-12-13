@@ -214,6 +214,7 @@ class SavedSessionDialog(QDialog):
         self.kind_combo.addItem("FTP sécurisé (FTPS)", SessionKind.FTPS)
         self.kind_combo.addItem("TFTP", SessionKind.TFTP)
         self.kind_combo.addItem("Bureau à distance (RDP)", SessionKind.RDP)
+        self.kind_combo.addItem("Bureau distant (VNC)", SessionKind.VNC)
         self.kind_combo.setCurrentIndex(self.kind_combo.findData(self._session_kind))
         self.name_edit = QLineEdit(config.name if config else "")
         self.host_edit = QLineEdit(config.host if config else "")
@@ -299,7 +300,13 @@ class SavedSessionDialog(QDialog):
         kind = SessionKind(self.kind_combo.currentData())
         auth_method = (
             AuthMethod.PASSWORD
-            if kind in {SessionKind.RDP, SessionKind.FTP, SessionKind.FTPS, SessionKind.TFTP}
+            if kind in {
+                SessionKind.RDP,
+                SessionKind.VNC,
+                SessionKind.FTP,
+                SessionKind.FTPS,
+                SessionKind.TFTP,
+            }
             else AuthMethod(self.auth_combo.currentData())
         )
         if self._original_config is None:
@@ -355,7 +362,7 @@ class SavedSessionDialog(QDialog):
         is_ssh = kind is SessionKind.SSH
         show_key = is_ssh and auth_method is AuthMethod.PUBLIC_KEY
         show_password = (
-            kind is not SessionKind.TFTP
+            kind not in {SessionKind.TFTP, SessionKind.VNC}
             and (not is_ssh or auth_method is AuthMethod.PASSWORD)
         )
         self.key_row.setVisible(show_key)
@@ -377,8 +384,8 @@ class SavedSessionDialog(QDialog):
         is_ftp = kind in {SessionKind.FTP, SessionKind.FTPS}
         self.auth_label.setVisible(is_ssh)
         self.auth_combo.setVisible(is_ssh)
-        self.username_label.setVisible(kind is not SessionKind.TFTP)
-        self.username_edit.setVisible(kind is not SessionKind.TFTP)
+        self.username_label.setVisible(kind not in {SessionKind.TFTP, SessionKind.VNC})
+        self.username_edit.setVisible(kind not in {SessionKind.TFTP, SessionKind.VNC})
         self.rdp_width_label.setVisible(is_rdp)
         self.rdp_width.setVisible(is_rdp)
         self.rdp_height_label.setVisible(is_rdp)
@@ -392,8 +399,8 @@ class SavedSessionDialog(QDialog):
             SessionKind.SSH: "Mot de passe SSH",
         }
         self.password_label.setText(password_labels.get(kind, "Mot de passe"))
-        self.password_label.setVisible(kind is not SessionKind.TFTP)
-        self.password_edit.setVisible(kind is not SessionKind.TFTP)
+        self.password_label.setVisible(kind not in {SessionKind.TFTP, SessionKind.VNC})
+        self.password_edit.setVisible(kind not in {SessionKind.TFTP, SessionKind.VNC})
         self._update_auth_fields()
 
 
@@ -408,6 +415,7 @@ class QuickConnectDialog(QDialog):
         self.kind_combo.addItem("FTP", SessionKind.FTP)
         self.kind_combo.addItem("FTP sécurisé (FTPS)", SessionKind.FTPS)
         self.kind_combo.addItem("TFTP", SessionKind.TFTP)
+        self.kind_combo.addItem("Bureau distant (VNC)", SessionKind.VNC)
         form = QFormLayout()
         self.host_edit = QLineEdit()
         self.host_edit.setPlaceholderText("exemple.com ou utilisateur@exemple.com")
@@ -468,12 +476,13 @@ class QuickConnectDialog(QDialog):
         kind = SessionKind(self.kind_combo.currentData())
         is_ssh = kind is SessionKind.SSH
         is_tftp = kind is SessionKind.TFTP
-        self.user_label.setVisible(not is_tftp)
+        is_vnc = kind is SessionKind.VNC
+        self.user_label.setVisible(not is_tftp and not is_vnc)
         self.auth_combo.setVisible(is_ssh)
         self.auth_label.setVisible(is_ssh)
         self.key_row.setVisible(is_ssh and self.auth_combo.currentData() == AuthMethod.PUBLIC_KEY)
         self.key_label.setVisible(is_ssh and self.auth_combo.currentData() == AuthMethod.PUBLIC_KEY)
-        self.user_edit.setVisible(not is_tftp)
+        self.user_edit.setVisible(not is_tftp and not is_vnc)
         self.scrollback_label.setVisible(is_ssh)
         self.scrollback_spin.setVisible(is_ssh)
         self.port_edit.setText(str(DEFAULT_PORTS[kind]))

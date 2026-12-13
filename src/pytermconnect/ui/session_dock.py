@@ -82,6 +82,7 @@ class SessionDock(QDockWidget):
                 SessionKind.FTPS: "FTPS",
                 SessionKind.TFTP: "TFTP",
                 SessionKind.RDP: "RDP",
+                SessionKind.VNC: "VNC",
                 SessionKind.LOCAL_SHELL: "LOCAL",
             }.get(config.kind, "?")
             item = QListWidgetItem(
