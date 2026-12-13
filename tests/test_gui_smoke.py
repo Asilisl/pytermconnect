@@ -350,6 +350,24 @@ def test_multi_execution_broadcasts_to_other_terminals(qapp):
     window.close()
 
 
+def test_multi_execution_restores_terminal_keyboard_focus(qapp):
+    window = MainWindow()
+    window.close_tab(0)
+    terminal = TerminalWidget()
+    window.add_tab(terminal, "terminal")
+    window.show()
+    qapp.processEvents()
+    terminal.view.setFocus()
+    qapp.processEvents()
+
+    window._multi_execution_action.setChecked(True)
+    qapp.processEvents()
+
+    assert window._multi_view.splitter.count() == 1
+    assert qapp.focusWidget() is terminal.view
+    window.close()
+
+
 def test_multi_execution_tiles_two_horizontally_and_three_vertically(qapp):
     window = MainWindow()
     window.close_tab(0)

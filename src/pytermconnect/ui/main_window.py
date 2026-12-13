@@ -445,6 +445,8 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self._multi_view, "Exécution multiple")
         self.tabs.setCurrentWidget(self._multi_view)
         self._multi_view.update_layout()
+        if self._multi_terminals:
+            self._multi_terminals[0].view.setFocus()
 
     def _exit_multi_execution(self) -> None:
         self._multi_execution_enabled = False
