@@ -58,10 +58,11 @@ class LocalShellProcess:
             fn = getattr(self.proc, name, None)
             if callable(fn):
                 try:
-                    fn(cols, rows)  # attention : (cols, rows) pour ptyprocess-like
+                    fn(rows, cols)
                 except Exception as exc:
                     logger.debug("Resize du terminal local refusé : %s", exc)
-                return
+                else:
+                    return
 
     def terminate(self) -> None:
         try:

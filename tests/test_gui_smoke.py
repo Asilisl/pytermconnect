@@ -2,6 +2,7 @@
 Requiert QT_QPA_PLATFORM=offscreen en CI (headless)."""
 from PySide6.QtCore import QEvent, QProcess, Qt
 from PySide6.QtGui import QKeyEvent
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QLabel
 
 from pytermconnect import __version__
@@ -354,6 +355,8 @@ def test_multi_execution_restores_terminal_keyboard_focus(qapp):
     window = MainWindow()
     window.close_tab(0)
     terminal = TerminalWidget()
+    writes = []
+    terminal.attach_writer(writes.append, lambda _rows, _cols: None)
     window.add_tab(terminal, "terminal")
     window.show()
     qapp.processEvents()
@@ -365,6 +368,15 @@ def test_multi_execution_restores_terminal_keyboard_focus(qapp):
 
     assert window._multi_view.splitter.count() == 1
     assert qapp.focusWidget() is terminal.view
+    QTest.keyClick(terminal.view, Qt.Key.Key_A)
+    assert writes == [b"a"]
+
+    window._multi_execution_action.setChecked(False)
+    qapp.processEvents()
+
+    assert qapp.focusWidget() is terminal.view
+    QTest.keyClick(terminal.view, Qt.Key.Key_B)
+    assert writes == [b"a", b"b"]
     window.close()
 
 

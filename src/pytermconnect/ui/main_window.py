@@ -425,6 +425,7 @@ class MainWindow(QMainWindow):
 
     def _enter_multi_execution(self) -> None:
         self._multi_execution_enabled = True
+        active_terminal = self.tabs.currentWidget()
         self._multi_original_tabs.clear()
         self._multi_terminal_titles.clear()
         self._multi_terminals.clear()
@@ -445,11 +446,26 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self._multi_view, "Exécution multiple")
         self.tabs.setCurrentWidget(self._multi_view)
         self._multi_view.update_layout()
-        if self._multi_terminals:
-            self._multi_terminals[0].view.setFocus()
+        focus_terminal = (
+            active_terminal
+            if isinstance(active_terminal, TerminalWidget)
+            and active_terminal in self._multi_terminals
+            else self._multi_terminals[0] if self._multi_terminals else None
+        )
+        if focus_terminal is not None:
+            focus_terminal.view.setFocus()
 
     def _exit_multi_execution(self) -> None:
         self._multi_execution_enabled = False
+        focus_widget = self._multi_view.focusWidget()
+        focus_terminal = next(
+            (
+                terminal
+                for terminal in self._multi_terminals
+                if terminal.view is focus_widget
+            ),
+            None,
+        )
         index = self.tabs.indexOf(self._multi_view)
         if index >= 0:
             self.tabs.removeTab(index)
@@ -471,6 +487,9 @@ class MainWindow(QMainWindow):
 
         self._multi_original_tabs.clear()
         self._multi_terminal_titles.clear()
+        if focus_terminal is not None:
+            self.tabs.setCurrentWidget(focus_terminal)
+            focus_terminal.view.setFocus()
 
     def _refresh_sessions(self) -> None:
         unlocked = self._vault.is_unlocked
